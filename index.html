@@ -27,7 +27,9 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
+
 .topbar{background:var(--dark);color:#fff;text-align:center;padding:10px;font-size:11px;letter-spacing:2px}
+
 header{height:90px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .logo{display:flex;align-items:center;gap:12px}
 .logo img{width:55px;height:55px;object-fit:contain;border-radius:50%}
@@ -36,6 +38,7 @@ nav{display:flex;align-items:center;gap:27px;font-size:12px;letter-spacing:1px}
 nav a:hover{color:var(--soft)}
 .cart-button{background:var(--dark);color:white;border:0;padding:13px 21px;border-radius:3px;font-size:12px;letter-spacing:1px}
 .cart-button:hover,.primary:hover{background:var(--mocha)}
+
 .hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:65px 9%;gap:45px;background:linear-gradient(125deg,#f5ede3,#e9d9c9 55%,#f8f4ed)}
 .hero-copy{max-width:530px}
 .eyebrow{font-size:11px;letter-spacing:4px;color:var(--mocha);text-transform:uppercase;margin-bottom:23px}
@@ -44,23 +47,26 @@ nav a:hover{color:var(--soft)}
 .hero-copy p{color:#766355;line-height:1.9;font-size:14px;max-width:420px;margin-bottom:30px}
 .primary{display:inline-block;background:var(--dark);color:white;padding:16px 27px;border:0;border-radius:2px;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:.2s}
 
-/* Hanger, simple suit and money plant */
+/* Simple suit on a hanger with a money plant */
 .hero-art{height:420px;position:relative;display:flex;align-items:center;justify-content:center}
 .hanger-scene{width:100%;height:400px;background:linear-gradient(145deg,#eee1d2,#f8f1e8);border-radius:48% 48% 4px 4px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 20px 55px #6e503022}
 .hanger-scene svg{width:100%;height:100%;max-width:480px}
 .flower-stamp{position:absolute;right:1%;bottom:22px;background:#fffaf2ef;border:1px solid #d8c2ac;width:125px;height:125px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Playfair Display',serif;font-size:17px;line-height:1.5;color:var(--mocha);transform:rotate(8deg)}
 .hero-note{position:absolute;left:0;top:28px;font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#8b6b54;transform:rotate(-9deg)}
+
 .intro-strip{padding:22px 8%;display:flex;justify-content:center;gap:65px;flex-wrap:wrap;background:var(--white);border-bottom:1px solid var(--line);font-size:11px;letter-spacing:2px;color:var(--mocha)}
 section{padding:85px 8%}
 .section-head{text-align:center;margin-bottom:42px}
 .section-head .eyebrow{margin-bottom:12px}
 .section-head h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:500}
 .section-head p{font-size:13px;color:#877568;margin-top:12px}
+
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .category{background:#eee3d5;min-height:170px;padding:30px 15px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid #e3d3c2;transition:.25s}
 .category:hover{transform:translateY(-5px);background:#e7d6c4}
 .category span{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:10px;color:var(--mocha)}
 .category small{font-size:10px;letter-spacing:2px;text-transform:uppercase}
+
 .products-section{background:var(--white)}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .product-card{background:var(--cream);border:1px solid var(--line);padding:12px;transition:.25s}
@@ -74,6 +80,7 @@ section{padding:85px 8%}
 .product-actions button{flex:1;padding:12px 7px;font-size:10px;letter-spacing:1px;border:1px solid var(--dark);background:transparent;color:var(--dark)}
 .product-actions button:first-child{background:var(--dark);color:white}
 .product-actions button:hover{background:var(--mocha);color:white}
+
 .delivery-section{background:#e9ded1;text-align:center}
 .delivery-inner{max-width:760px;margin:auto}
 .delivery-inner h2{font-family:'Playfair Display',serif;font-size:43px;font-weight:500;margin-bottom:15px}
@@ -83,14 +90,12 @@ section{padding:85px 8%}
 .delivery-card small{display:block;letter-spacing:2px;font-size:10px;color:#987b64;margin-bottom:10px}
 .delivery-card strong{font-family:'Playfair Display',serif;font-size:30px;font-weight:500}
 .delivery-note{font-size:11px!important;letter-spacing:1px;margin-top:15px}
-.about-section{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.about-art{min-height:310px;background:linear-gradient(140deg,#e8d7c5,#f7eee4);display:flex;align-items:center;justify-content:center;font-size:100px;color:#9b795e}
-.about-copy h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:500;margin-bottom:18px}
-.about-copy p{font-size:14px;line-height:2;color:#78695e}
+
 footer{background:var(--dark);color:#f8f0e7;padding:48px 8% 25px}
 .footer-content{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer h3{font-family:'Playfair Display',serif;font-size:27px;font-weight:500;margin-bottom:12px}
 footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
+.footer-bottom{text-align:center;border-top:1px solid #705442;padding-top:20px;margin-top:30px;font-size:10px;letter-spacing:1.5px;color:#dfcfc0}
 
 /* Product details */
 .modal{display:none;position:fixed;inset:0;background:#201710c9;z-index:50;align-items:center;justify-content:center;padding:20px}
@@ -170,15 +175,13 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
  .flower-stamp{width:95px;height:95px;font-size:13px}
  .hero-note{font-size:14px}
  .intro-strip{gap:15px 25px;font-size:9px}
- .section-head h2,.delivery-inner h2,.about-copy h2{font-size:34px}
+ .section-head h2,.delivery-inner h2{font-size:34px}
  .product-grid{gap:10px}
  .product-card{padding:8px}
  .product-card img{height:210px}
  .product-info h3{font-size:17px}
  .product-actions{flex-direction:column}
  .delivery-cards{grid-template-columns:1fr}
- .about-section{grid-template-columns:1fr;gap:25px}
- .about-art{min-height:200px}
  .modal-box{grid-template-columns:1fr;gap:12px;padding:15px}
  .modal-image-wrap{min-height:260px}
  .modal-image-wrap img{height:300px}
@@ -204,7 +207,6 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
     <a href="#categories">FABRICS</a>
     <a href="#collection">COLLECTION</a>
     <a href="#delivery">DELIVERY</a>
-    <a href="#about">ABOUT</a>
   </nav>
   <button class="cart-button" onclick="openCart()">CART (<span id="cartCount">0</span>)</button>
 </header>
@@ -222,37 +224,35 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
     <div class="hero-note">made with love</div>
 
     <div class="hanger-scene">
-      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simple suit on a hanger beside a money plant">
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain unstitched fabric hanging on a wooden hanger beside a money plant">
         <!-- Hanger hook -->
-        <path d="M245 92 C245 70 267 69 267 88 C267 99 254 103 250 115"
+        <path d="M242 91 C242 70 264 68 264 87 C264 99 253 104 250 116"
               fill="none" stroke="#92704f" stroke-width="7" stroke-linecap="round"/>
 
-        <!-- Wooden hanger -->
-        <path d="M250 116 L112 205 Q102 211 116 214 L250 180 L384 214 Q398 211 388 205 L250 116Z"
+        <!-- Simple wooden hanger -->
+        <path d="M250 116 L112 205 Q103 211 116 214 L250 180 L384 214 Q397 211 388 205 L250 116Z"
               fill="#b58d63" stroke="#92704f" stroke-width="4" stroke-linejoin="round"/>
 
-        <!-- Suit body -->
-        <path d="M182 205 L218 187 L250 208 L282 187 L318 205 L350 385 Q250 407 150 385Z"
-              fill="#c8b29a" stroke="#9b8066" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Plain fabric hanging from the hanger -->
+        <path d="M164 205 L218 190 L250 205 L282 190 L336 205
+                 L354 392 Q250 409 146 392Z"
+              fill="#d8c5ae" stroke="#a88d72" stroke-width="3" stroke-linejoin="round"/>
 
-        <!-- Sleeves -->
-        <path d="M182 205 L150 226 L119 354 Q137 366 161 365 L188 265Z"
-              fill="#d2bea7" stroke="#9b8066" stroke-width="3"/>
-        <path d="M318 205 L350 226 L381 354 Q363 366 339 365 L312 265Z"
-              fill="#d2bea7" stroke="#9b8066" stroke-width="3"/>
+        <!-- Soft fabric folds -->
+        <path d="M190 211 Q181 292 183 388"
+              fill="none" stroke="#c1aa91" stroke-width="3" opacity=".75"/>
+        <path d="M220 207 Q215 300 221 398"
+              fill="none" stroke="#eee2d3" stroke-width="3" opacity=".8"/>
+        <path d="M280 207 Q286 300 279 398"
+              fill="none" stroke="#c1aa91" stroke-width="3" opacity=".65"/>
+        <path d="M310 211 Q321 292 317 388"
+              fill="none" stroke="#eee2d3" stroke-width="3" opacity=".8"/>
 
-        <!-- Simple collar -->
-        <path d="M218 187 L250 208 L230 247 L198 210Z"
-              fill="#eee3d5" stroke="#9b8066" stroke-width="2"/>
-        <path d="M282 187 L250 208 L270 247 L302 210Z"
-              fill="#eee3d5" stroke="#9b8066" stroke-width="2"/>
+        <!-- Simple folded fabric layer -->
+        <path d="M164 205 L250 180 L336 205 L319 230 L250 211 L181 230Z"
+              fill="#e8d9c8" stroke="#a88d72" stroke-width="2"/>
 
-        <!-- Front opening -->
-        <path d="M250 208 L250 393" stroke="#9b8066" stroke-width="2.5"/>
-        <circle cx="261" cy="278" r="3.5" fill="#8c6b4e"/>
-        <circle cx="261" cy="310" r="3.5" fill="#8c6b4e"/>
-
-        <!-- Small money plant pot -->
+        <!-- Money plant pot -->
         <path d="M400 376 L463 376 L453 437 L410 437Z" fill="#b58d6d"/>
         <path d="M395 374 L468 374 L464 386 L399 386Z" fill="#967353"/>
 
@@ -332,15 +332,6 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
     <p class="delivery-note">DELIVERY AVAILABLE ALL OVER PAKISTAN</p>
   </div>
 </section>
-
-<section class="about-section" id="about">
-  <div class="about-art">✿ ❀ ✿</div>
-  <div class="about-copy">
-    <div class="eyebrow">A little about us</div>
-    <h2>Welcome to AA Fabrics</h2>
-    <p>We believe beautiful fabric is the beginning of something special. Explore our unstitched fabric collection, find the pieces you love and create a style that feels like you. Thank you for being part of our journey.</p>
-  </div>
-</section>
 </main>
 
 <footer>
@@ -363,6 +354,7 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
       <p><a href="https://wa.me/923003399421" target="_blank">Message us on WhatsApp</a></p>
     </div>
   </div>
+  <div class="footer-bottom">© 2026 AA FABRICS. ALL RIGHTS RESERVED.</div>
 </footer>
 
 <!-- Product details -->
