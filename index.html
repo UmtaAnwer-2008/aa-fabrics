@@ -43,8 +43,11 @@ nav a:hover{color:var(--soft)}
 .hero h1 em{color:#99765d;font-weight:400}
 .hero-copy p{color:#766355;line-height:1.9;font-size:14px;max-width:420px;margin-bottom:30px}
 .primary{display:inline-block;background:var(--dark);color:white;padding:16px 27px;border:0;border-radius:2px;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:.2s}
+
+/* Hanger, simple suit and money plant */
 .hero-art{height:420px;position:relative;display:flex;align-items:center;justify-content:center}
-.flower-photo{width:78%;height:390px;object-fit:cover;border-radius:48% 48% 4px 4px;box-shadow:0 20px 55px #6e503022}
+.hanger-scene{width:100%;height:400px;background:linear-gradient(145deg,#eee1d2,#f8f1e8);border-radius:48% 48% 4px 4px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 20px 55px #6e503022}
+.hanger-scene svg{width:100%;height:100%;max-width:480px}
 .flower-stamp{position:absolute;right:1%;bottom:22px;background:#fffaf2ef;border:1px solid #d8c2ac;width:125px;height:125px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Playfair Display',serif;font-size:17px;line-height:1.5;color:var(--mocha);transform:rotate(8deg)}
 .hero-note{position:absolute;left:0;top:28px;font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#8b6b54;transform:rotate(-9deg)}
 .intro-strip{padding:22px 8%;display:flex;justify-content:center;gap:65px;flex-wrap:wrap;background:var(--white);border-bottom:1px solid var(--line);font-size:11px;letter-spacing:2px;color:var(--mocha)}
@@ -88,7 +91,6 @@ footer{background:var(--dark);color:#f8f0e7;padding:48px 8% 25px}
 .footer-content{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer h3{font-family:'Playfair Display',serif;font-size:27px;font-weight:500;margin-bottom:12px}
 footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
-.footer-bottom{border-top:1px solid #ffffff2a;margin-top:35px;padding-top:18px;text-align:center;font-size:10px;color:#cdb9a6;letter-spacing:1px}
 
 /* Product details */
 .modal{display:none;position:fixed;inset:0;background:#201710c9;z-index:50;align-items:center;justify-content:center;padding:20px}
@@ -151,7 +153,7 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
  .logo img{width:43px;height:43px}
  .hero{padding:50px 6%;gap:20px}
  .hero-art{height:340px}
- .flower-photo{height:320px}
+ .hanger-scene{height:320px}
  .product-grid{grid-template-columns:repeat(2,1fr)}
  .categories{grid-template-columns:repeat(2,1fr)}
  section{padding:65px 6%}
@@ -164,7 +166,7 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
  .hero-copy{margin:auto}
  .hero-copy p{margin-left:auto;margin-right:auto}
  .hero-art{height:290px}
- .flower-photo{height:270px;width:72%}
+ .hanger-scene{height:270px;width:90%}
  .flower-stamp{width:95px;height:95px;font-size:13px}
  .hero-note{font-size:14px}
  .intro-strip{gap:15px 25px;font-size:9px}
@@ -215,10 +217,70 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
     <p>Thoughtfully selected fabrics, timeless charm and a touch of elegance. Discover a collection made for your own beautiful creations.</p>
     <a class="primary" href="#collection">EXPLORE COLLECTION</a>
   </div>
+
   <div class="hero-art">
     <div class="hero-note">made with love</div>
-    <img class="flower-photo" src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=85" alt="Elegant beige orchids and calla lilies">
-    <div class="flower-stamp">A world<br>of beautiful<br>fabrics ✿</div>
+
+    <div class="hanger-scene">
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simple suit on a hanger beside a money plant">
+        <!-- Hanger hook -->
+        <path d="M245 92 C245 70 267 69 267 88 C267 99 254 103 250 115"
+              fill="none" stroke="#92704f" stroke-width="7" stroke-linecap="round"/>
+
+        <!-- Wooden hanger -->
+        <path d="M250 116 L112 205 Q102 211 116 214 L250 180 L384 214 Q398 211 388 205 L250 116Z"
+              fill="#b58d63" stroke="#92704f" stroke-width="4" stroke-linejoin="round"/>
+
+        <!-- Suit body -->
+        <path d="M182 205 L218 187 L250 208 L282 187 L318 205 L350 385 Q250 407 150 385Z"
+              fill="#c8b29a" stroke="#9b8066" stroke-width="3" stroke-linejoin="round"/>
+
+        <!-- Sleeves -->
+        <path d="M182 205 L150 226 L119 354 Q137 366 161 365 L188 265Z"
+              fill="#d2bea7" stroke="#9b8066" stroke-width="3"/>
+        <path d="M318 205 L350 226 L381 354 Q363 366 339 365 L312 265Z"
+              fill="#d2bea7" stroke="#9b8066" stroke-width="3"/>
+
+        <!-- Simple collar -->
+        <path d="M218 187 L250 208 L230 247 L198 210Z"
+              fill="#eee3d5" stroke="#9b8066" stroke-width="2"/>
+        <path d="M282 187 L250 208 L270 247 L302 210Z"
+              fill="#eee3d5" stroke="#9b8066" stroke-width="2"/>
+
+        <!-- Front opening -->
+        <path d="M250 208 L250 393" stroke="#9b8066" stroke-width="2.5"/>
+        <circle cx="261" cy="278" r="3.5" fill="#8c6b4e"/>
+        <circle cx="261" cy="310" r="3.5" fill="#8c6b4e"/>
+
+        <!-- Small money plant pot -->
+        <path d="M400 376 L463 376 L453 437 L410 437Z" fill="#b58d6d"/>
+        <path d="M395 374 L468 374 L464 386 L399 386Z" fill="#967353"/>
+
+        <!-- Money plant stems -->
+        <path d="M431 376 Q414 330 390 299 M431 376 Q447 327 455 285 M431 376 Q430 318 427 267 M431 376 Q400 350 375 345"
+              fill="none" stroke="#58734c" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Money plant leaves -->
+        <path d="M390 299 C350 281 350 244 383 252 C408 259 407 281 390 299Z" fill="#78936b"/>
+        <path d="M455 285 C470 246 502 244 500 278 C498 299 477 300 455 285Z" fill="#6f8b61"/>
+        <path d="M427 267 C402 234 416 207 442 224 C460 237 447 255 427 267Z" fill="#829a70"/>
+        <path d="M375 345 C337 331 331 301 361 302 C385 303 390 327 375 345Z" fill="#8ba17a"/>
+        <path d="M444 337 C465 308 493 314 481 342 C472 361 453 354 444 337Z" fill="#78936b"/>
+        <path d="M405 320 C376 295 387 269 411 282 C429 292 421 310 405 320Z" fill="#6f8b61"/>
+
+        <!-- Leaf veins -->
+        <g fill="none" stroke="#a8b99a" stroke-width="1.5" opacity=".8">
+          <path d="M390 299 L383 261"/>
+          <path d="M455 285 L488 270"/>
+          <path d="M427 267 L431 230"/>
+          <path d="M375 345 L349 310"/>
+          <path d="M444 337 L478 334"/>
+          <path d="M405 320 L400 289"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="flower-stamp">Simple style<br>Beautiful fabrics</div>
   </div>
 </section>
 
@@ -301,7 +363,6 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
       <p><a href="https://wa.me/923003399421" target="_blank">Message us on WhatsApp</a></p>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 AA FABRICS. ALL RIGHTS RESERVED.</div>
 </footer>
 
 <!-- Product details -->
@@ -613,6 +674,7 @@ updateCart();
 </script>
 </body>
 </html>
+
 
 
 
