@@ -45,7 +45,7 @@ nav a:hover{color:var(--soft)}
 .primary{display:inline-block;background:var(--dark);color:white;padding:16px 27px;border:0;border-radius:2px;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:.2s}
 .hero-art{height:420px;position:relative;display:flex;align-items:center;justify-content:center}
 .flower-photo{width:78%;height:390px;object-fit:cover;border-radius:48% 48% 4px 4px;box-shadow:0 20px 55px #6e503022}
-.flower-stamp{position:absolute;right:1%;bottom:22px;background:#fffaf2eF;border:1px solid #d8c2ac;width:125px;height:125px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Playfair Display',serif;font-size:17px;line-height:1.5;color:var(--mocha);transform:rotate(8deg)}
+.flower-stamp{position:absolute;right:1%;bottom:22px;background:#fffaf2ef;border:1px solid #d8c2ac;width:125px;height:125px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Playfair Display',serif;font-size:17px;line-height:1.5;color:var(--mocha);transform:rotate(8deg)}
 .hero-note{position:absolute;left:0;top:28px;font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#8b6b54;transform:rotate(-9deg)}
 .intro-strip{padding:22px 8%;display:flex;justify-content:center;gap:65px;flex-wrap:wrap;background:var(--white);border-bottom:1px solid var(--line);font-size:11px;letter-spacing:2px;color:var(--mocha)}
 section{padding:85px 8%}
@@ -211,13 +211,13 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
 <section class="hero" id="home">
   <div class="hero-copy">
     <div class="eyebrow">A softer kind of luxury</div>
-    <h1>Beauty in every <em>little detail.</em></h1>
+    <h1>Welcome to <em>AA Fabrics</em></h1>
     <p>Thoughtfully selected fabrics, timeless charm and a touch of elegance. Discover a collection made for your own beautiful creations.</p>
     <a class="primary" href="#collection">EXPLORE COLLECTION</a>
   </div>
   <div class="hero-art">
     <div class="hero-note">made with love</div>
-    <img class="flower-photo" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85" alt="Soft pastel flowers">
+    <img class="flower-photo" src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=85" alt="Elegant beige orchids and calla lilies">
     <div class="flower-stamp">A world<br>of beautiful<br>fabrics ✿</div>
   </div>
 </section>
@@ -543,13 +543,22 @@ function closeCart(){document.getElementById("cartOverlay").classList.remove("sh
 function updatePaymentOptions(){
   const city=document.getElementById("customerCity").value;
   const payment=document.getElementById("paymentMethod");
+
   if(city==="Karachi"){
-    payment.innerHTML='<option value="Cash on Delivery">Cash on Delivery</option>';
+    payment.innerHTML=`
+      <option value="">Choose payment method</option>
+      <option value="Cash on Delivery">Cash on Delivery</option>
+      <option value="JazzCash">JazzCash</option>
+      <option value="Easypaisa">Easypaisa</option>`;
   }else if(city){
-    payment.innerHTML='<option value="">Choose payment method</option><option value="JazzCash">JazzCash</option><option value="Easypaisa">Easypaisa</option>';
+    payment.innerHTML=`
+      <option value="">Choose payment method</option>
+      <option value="JazzCash">JazzCash</option>
+      <option value="Easypaisa">Easypaisa</option>`;
   }else{
     payment.innerHTML='<option value="">Select city first</option>';
   }
+
   renderCartTotals();
   renderCheckoutSummary();
 }
@@ -591,6 +600,9 @@ document.getElementById("orderForm").addEventListener("submit",function(event){
   if(!document.getElementById("customerCity").value){
     event.preventDefault();alert("Please select your city.");return;
   }
+  if(!document.getElementById("paymentMethod").value){
+    event.preventDefault();alert("Please select a payment method.");return;
+  }
   const summary=cart.map(item=>`${item.name} x ${item.quantity} = Rs. ${item.price*item.quantity}`).join(" | ");
   document.getElementById("orderSummary").value=summary;
   document.getElementById("formDelivery").value="Rs. "+deliveryCharge();
@@ -601,6 +613,7 @@ updateCart();
 </script>
 </body>
 </html>
+
 
 
 
