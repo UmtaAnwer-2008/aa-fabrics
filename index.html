@@ -1,63 +1,68 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AA Fabrics | Unstitched Collection</title>
+<title>AA Fabrics</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f8f1e8;
-    color: #493522;
+    background: #f5ebdd;
+    color: #4b3024;
 }
 
 header {
-    background: #493522;
+    background: #5b3929;
     color: white;
+    padding: 22px;
     text-align: center;
-    padding: 30px 15px;
 }
 
 header h1 {
-    letter-spacing: 4px;
-    font-size: 32px;
+    margin: 0;
+    letter-spacing: 3px;
 }
 
 nav {
-    background: #d8bd96;
-    padding: 15px;
+    background: #8b6248;
+    padding: 14px;
     text-align: center;
 }
 
 nav a {
-    color: #493522;
+    color: white;
     text-decoration: none;
-    margin: 8px;
+    margin: 0 12px;
     font-weight: bold;
 }
 
 section {
-    padding: 35px 15px;
+    padding: 30px 18px;
     text-align: center;
 }
 
+.hero {
+    padding: 55px 15px;
+    background: #ead8c3;
+}
+
+.hero h2 { font-size: 30px; }
+
 .products {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    max-width: 1050px;
+    margin: auto;
 }
 
 .product {
     background: white;
-    width: 280px;
     padding: 15px;
     border-radius: 10px;
     box-shadow: 0 3px 10px #00000015;
@@ -65,68 +70,95 @@ section {
 
 .product img {
     width: 100%;
-    height: 280px;
+    height: 260px;
     object-fit: cover;
-    border-radius: 8px;
-}
-
-.price {
-    font-weight: bold;
-    color: #79552e;
+    border-radius: 7px;
+    cursor: pointer;
 }
 
 button {
-    background: #79552e;
+    background: #6b4431;
     color: white;
     border: none;
-    padding: 12px 20px;
+    padding: 11px 16px;
+    margin: 5px;
     border-radius: 5px;
     cursor: pointer;
-    margin: 6px;
 }
 
-button:hover {
-    background: #493522;
-}
-
-.cart-box, .checkout-box {
-    background: white;
-    max-width: 600px;
-    margin: 20px auto;
-    padding: 25px;
-    border-radius: 10px;
-    text-align: left;
-}
+button:hover { background: #9a7053; }
 
 input, textarea {
     width: 100%;
+    max-width: 450px;
     padding: 12px;
-    margin: 8px 0 15px;
-    border: 1px solid #c9b394;
+    margin: 7px 0;
+    border: 1px solid #c9ad91;
     border-radius: 5px;
 }
 
-footer {
-    background: #493522;
-    color: white;
-    padding: 30px;
+#cartItems {
+    max-width: 600px;
+    margin: auto;
+    text-align: left;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    background: #000000b8;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: #f5ebdd;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
     text-align: center;
 }
 
-.whatsapp {
-    background: #25D366;
+.image-area {
+    width: 100%;
+    height: 350px;
+    overflow: auto;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+    transform-origin: center;
+}
+
+.close {
+    float: right;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+footer {
+    background: #5b3929;
     color: white;
-    padding: 13px 22px;
-    border-radius: 6px;
-    text-decoration: none;
-    display: inline-block;
-    font-weight: bold;
+    text-align: center;
+    padding: 22px;
 }
 
 @media(max-width: 600px) {
-    nav a {
-        display: inline-block;
-    }
+    nav a { display: inline-block; margin: 7px; }
+    .hero h2 { font-size: 24px; }
 }
 </style>
 </head>
@@ -135,8 +167,7 @@ footer {
 
 <header>
     <h1>AA FABRICS</h1>
-    <p>Elegance in Every Thread</p>
-    <p>Premium Unstitched Collection</p>
+    <p>Discover Beautiful Unstitched Fabrics</p>
 </header>
 
 <nav>
@@ -144,222 +175,275 @@ footer {
     <a href="#collection">Collection</a>
     <a href="#cart">My Cart</a>
     <a href="#checkout">Checkout</a>
-    <a href="#about">About Us</a>
     <a href="#contact">Contact</a>
 </nav>
 
-<section id="home">
+<section class="hero" id="home">
     <h2>Welcome to AA Fabrics</h2>
-    <p>Discover beautiful unstitched fabrics for every occasion.</p>
+    <p>Explore our collection of elegant unstitched fabrics.</p>
+    <a href="#collection"><button>Explore Collection</button></a>
 </section>
 
 <section id="collection">
-    <h2>Our Unstitched Collection</h2>
+    <h2>Our Collection</h2>
+    <p>Choose your favourite fabric.</p>
 
     <div class="products">
-
         <div class="product">
-            <img src="Snapchat-1337076821.jpg" alt="Fabric Design 1">
+            <img src="Snapchat-1337076821.jpg" alt="Fabric 1"
+                 onclick="openProduct(0)">
             <h3>Unstitched Fabric 01</h3>
-            <p class="price">Rs. 2,500</p>
-            <button onclick="addToCart(0)">Add to Cart</button>
+            <p>Rs. 2,500</p>
+            <button onclick="openProduct(0)">View Details</button>
         </div>
 
         <div class="product">
-            <img src="Snapchat-1530246811.jpg" alt="Fabric Design 2">
+            <img src="Snapchat-1530246811.jpg" alt="Fabric 2"
+                 onclick="openProduct(1)">
             <h3>Unstitched Fabric 02</h3>
-            <p class="price">Rs. 2,500</p>
-            <button onclick="addToCart(1)">Add to Cart</button>
+            <p>Rs. 2,500</p>
+            <button onclick="openProduct(1)">View Details</button>
         </div>
 
         <div class="product">
-            <img src="Snapchat-280484550.jpg" alt="Fabric Design 3">
+            <img src="Snapchat-280484550.jpg" alt="Fabric 3"
+                 onclick="openProduct(2)">
             <h3>Unstitched Fabric 03</h3>
-            <p class="price">Rs. 2,500</p>
-            <button onclick="addToCart(2)">Add to Cart</button>
+            <p>Rs. 2,500</p>
+            <button onclick="openProduct(2)">View Details</button>
         </div>
-
     </div>
 </section>
 
 <section id="cart">
-    <h2>My Shopping Cart</h2>
-
-    <div class="cart-box">
-        <div id="cartItems">Your cart is empty.</div>
-        <h3 id="total">Total: Rs. 0</h3>
-        <button onclick="clearCart()">Clear Cart</button>
-    </div>
+    <h2>My Cart</h2>
+    <div id="cartItems">Your cart is empty.</div>
+    <h3 id="cartTotal">Total: Rs. 0</h3>
 </section>
 
 <section id="checkout">
     <h2>Checkout</h2>
+    <p>Enter your details to place an order.</p>
 
-    <div class="checkout-box">
+    <form action="https://formsubmit.co/umta.anwer2008@gmail.com"
+          method="POST" onsubmit="return prepareOrder()">
 
-        <form id="checkoutForm"
-              action="https://formsubmit.co/umta.anwer2008@gmail.com"
-              method="POST">
+        <input type="hidden" name="_subject" value="New AA Fabrics Order">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="Order Details" id="orderDetails">
+        <input type="hidden" name="Total" id="orderTotal">
 
-            <input type="hidden" name="_subject"
-                   value="New Order - AA Fabrics">
+        <input type="text" name="Customer Name"
+               placeholder="Your Name" required>
 
-            <input type="hidden" name="Order Details" id="orderDetails">
+        <input type="tel" name="Phone Number"
+               placeholder="Phone Number" required>
 
-            <input type="hidden" name="Total Price" id="orderTotal">
+        <textarea name="Delivery Address"
+                  placeholder="Complete Delivery Address"
+                  rows="4" required></textarea>
 
-            <label>Customer Name</label>
-            <input type="text" name="Customer Name" required>
+        <button type="submit">Place Order</button>
+    </form>
 
-            <label>Phone Number</label>
-            <input type="tel" name="Phone Number" required>
-
-            <label>Delivery Address</label>
-            <textarea name="Delivery Address" rows="3" required></textarea>
-
-            <button type="submit">Place Order</button>
-
-        </form>
-
-        <p id="orderMessage"></p>
-    </div>
-</section>
-
-<section id="about">
-    <h2>About AA Fabrics</h2>
-    <p>
-        AA Fabrics offers beautiful unstitched fabrics
-        with elegance, quality and style.
-    </p>
+    <p id="orderMessage"></p>
 </section>
 
 <section id="contact">
     <h2>Contact Us</h2>
-    <p>Have a question? Contact AA Fabrics on WhatsApp.</p>
-
-    <a class="whatsapp"
-       href="https://wa.me/923003399421"
-       target="_blank">
-       WhatsApp Us
+    <p>Have a question? Contact us.</p>
+    <p>Email: umta.anwer2008@gmail.com</p>
+    <a href="https://wa.me/923003399421" target="_blank">
+        <button>Chat on WhatsApp</button>
     </a>
 </section>
 
 <footer>
-    <h3>AA FABRICS</h3>
-    <p>Elegance in Every Thread</p>
-    <p>Thank you for visiting us!</p>
+    <p>© 2026 AA Fabrics. All Rights Reserved.</p>
 </footer>
 
-<script>
+<!-- Product Details Popup -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeProduct()">×</span>
 
+        <h2 id="detailName">Product Name</h2>
+
+        <div class="image-area">
+            <img id="detailImage" src="" alt="Selected fabric">
+        </div>
+
+        <p>Rs. <span id="detailPrice">2500</span></p>
+        <p>Beautiful unstitched fabric from AA Fabrics.</p>
+
+        <div>
+            <button onclick="zoomImage(1.2)">Zoom In +</button>
+            <button onclick="zoomImage(0.8)">Zoom Out −</button>
+            <button onclick="resetZoom()">Reset</button>
+        </div>
+
+        <p>Quantity</p>
+        <button onclick="changeDetailQuantity(-1)">−</button>
+        <span id="detailQuantity">1</span>
+        <button onclick="changeDetailQuantity(1)">+</button>
+
+        <br>
+        <button onclick="addToCart()">Add to Cart</button>
+        <button onclick="buyNow()">Buy Now</button>
+    </div>
+</div>
+
+<script>
 const products = [
-    { name: "Unstitched Fabric 01", price: 2500 },
-    { name: "Unstitched Fabric 02", price: 2500 },
-    { name: "Unstitched Fabric 03", price: 2500 }
+    {
+        name: "Unstitched Fabric 01",
+        image: "Snapchat-1337076821.jpg",
+        price: 2500
+    },
+    {
+        name: "Unstitched Fabric 02",
+        image: "Snapchat-1530246811.jpg",
+        price: 2500
+    },
+    {
+        name: "Unstitched Fabric 03",
+        image: "Snapchat-280484550.jpg",
+        price: 2500
+    }
 ];
 
 let cart = [];
+let selectedProduct = 0;
+let detailQuantity = 1;
+let zoomLevel = 1;
 
-function addToCart(index) {
-    const existing = cart.find(item => item.index === index);
+function openProduct(index) {
+    selectedProduct = index;
+    detailQuantity = 1;
+    resetZoom();
+
+    document.getElementById("detailName").textContent =
+        products[index].name;
+
+    document.getElementById("detailImage").src =
+        products[index].image;
+
+    document.getElementById("detailPrice").textContent =
+        products[index].price;
+
+    document.getElementById("detailQuantity").textContent = 1;
+
+    document.getElementById("productModal").style.display = "flex";
+}
+
+function closeProduct() {
+    document.getElementById("productModal").style.display = "none";
+}
+
+function zoomImage(amount) {
+    zoomLevel = Math.min(3, Math.max(1, zoomLevel * amount));
+
+    const image = document.getElementById("detailImage");
+    image.style.transform = "scale(" + zoomLevel + ")";
+}
+
+function resetZoom() {
+    zoomLevel = 1;
+    document.getElementById("detailImage").style.transform = "scale(1)";
+}
+
+function changeDetailQuantity(amount) {
+    detailQuantity = Math.max(1, detailQuantity + amount);
+    document.getElementById("detailQuantity").textContent =
+        detailQuantity;
+}
+
+function addToCart() {
+    const product = products[selectedProduct];
+
+    const existing = cart.find(item =>
+        item.name === product.name
+    );
 
     if (existing) {
-        existing.quantity++;
+        existing.quantity += detailQuantity;
     } else {
         cart.push({
-            index: index,
-            quantity: 1
+            name: product.name,
+            price: product.price,
+            quantity: detailQuantity
         });
     }
 
-    showCart();
-    alert("Product added to cart!");
+    updateCart();
+    closeProduct();
 }
 
-function showCart() {
+function buyNow() {
+    addToCart();
+    document.getElementById("checkout").scrollIntoView();
+}
+
+function updateCart() {
     const cartItems = document.getElementById("cartItems");
-    const totalElement = document.getElementById("total");
-
-    cartItems.innerHTML = "";
-
-    let total = 0;
+    const cartTotal = document.getElementById("cartTotal");
 
     if (cart.length === 0) {
-        cartItems.innerHTML = "Your cart is empty.";
-    }
-
-    cart.forEach(item => {
-        const product = products[item.index];
-        const subtotal = product.price * item.quantity;
-
-        total += subtotal;
-
-        cartItems.innerHTML += `
-            <p>
-                ${product.name}<br>
-                Rs. ${product.price} × ${item.quantity}
-                = Rs. ${subtotal}<br>
-
-                <button onclick="changeQuantity(${item.index}, -1)">-</button>
-                <button onclick="changeQuantity(${item.index}, 1)">+</button>
-            </p>
-        `;
-    });
-
-    totalElement.innerText = "Total: Rs. " + total;
-}
-
-function changeQuantity(index, amount) {
-    const item = cart.find(item => item.index === index);
-
-    if (!item) return;
-
-    item.quantity += amount;
-
-    if (item.quantity <= 0) {
-        cart = cart.filter(item => item.index !== index);
-    }
-
-    showCart();
-}
-
-function clearCart() {
-    cart = [];
-    showCart();
-}
-
-document.getElementById("checkoutForm").addEventListener("submit", function(event) {
-
-    if (cart.length === 0) {
-        event.preventDefault();
-        alert("Please add a product to your cart first.");
+        cartItems.textContent = "Your cart is empty.";
+        cartTotal.textContent = "Total: Rs. 0";
         return;
     }
 
-    let orderText = "";
+    cartItems.innerHTML = "";
+    let total = 0;
 
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const div = document.createElement("div");
+        div.textContent =
+            item.name + " | Rs. " + item.price +
+            " × " + item.quantity + " = Rs. " + itemTotal + " ";
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+        removeButton.onclick = function() {
+            cart.splice(index, 1);
+            updateCart();
+        };
+
+        div.appendChild(removeButton);
+        cartItems.appendChild(div);
+    });
+
+    cartTotal.textContent = "Total: Rs. " + total;
+}
+
+function prepareOrder() {
+    if (cart.length === 0) {
+        alert("Please add a product to your cart first.");
+        return false;
+    }
+
+    let details = "";
     let total = 0;
 
     cart.forEach(item => {
-        const product = products[item.index];
-        const subtotal = product.price * item.quantity;
+        details += item.name + " - Quantity: " +
+            item.quantity + " - Rs. " +
+            (item.price * item.quantity) + "\n";
 
-        total += subtotal;
-
-        orderText += product.name +
-            " | Quantity: " + item.quantity +
-            " | Subtotal: Rs. " + subtotal + "\n";
+        total += item.price * item.quantity;
     });
 
-    document.getElementById("orderDetails").value = orderText;
+    document.getElementById("orderDetails").value = details;
     document.getElementById("orderTotal").value = "Rs. " + total;
 
-});
-
-showCart();
-
+    return true;
+}
 </script>
 
 </body>
 </html>
-```
+
