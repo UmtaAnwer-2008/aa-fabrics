@@ -1,0 +1,325 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AA Fabrics | Fashion & Fabrics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #faf6ef;
+    color: #44372b;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    background: #fffdf9;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: #98764b;
+    font-weight: 700;
+}
+
+nav a {
+    text-decoration: none;
+    color: #44372b;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #b18b55;
+}
+
+.hero {
+    min-height: 540px;
+    background: linear-gradient(120deg, #eee2d1, #f8f0e5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 68px);
+    margin-bottom: 20px;
+    color: #493829;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #756353;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #98764b;
+    color: white;
+    padding: 14px 32px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #493829;
+}
+
+section {
+    padding: 85px 8%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #493829;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #786b5e;
+    font-size: 14px;
+}
+
+.collections {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.collection {
+    min-height: 330px;
+    background: linear-gradient(145deg, #e9ddcd, #d6c2a8);
+    padding: 45px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.collection:nth-child(2) {
+    background: linear-gradient(145deg, #e8dfd2, #cbb79d);
+}
+
+.collection h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 16px;
+    color: #493829;
+}
+
+.collection p {
+    color: #665648;
+    line-height: 1.8;
+    max-width: 350px;
+}
+
+.about {
+    background: #f0e7da;
+}
+
+.about-content {
+    max-width: 780px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    color: #6c5c4d;
+    line-height: 2;
+    font-size: 15px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #786b5e;
+    margin-bottom: 25px;
+}
+
+footer {
+    background: #493829;
+    color: #fff8ef;
+    text-align: center;
+    padding: 28px 15px;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 12px;
+    }
+
+    .collections {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .heading h2 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">AA Fabrics</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Home Section -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Elegance in Every Thread</h1>
+
+        <p>
+            Discover beautiful stitched and unstitched
+            collections designed for your style and
+            special occasions.
+        </p>
+
+        <a href="#collections" class="btn">
+            Explore Collections
+        </a>
+    </div>
+</div>
+
+<!-- Collections Section -->
+<section id="collections">
+
+    <div class="heading">
+        <h2>Our Collections</h2>
+        <p>Discover your style with AA Fabrics.</p>
+    </div>
+
+    <div class="collections">
+
+        <div class="collection">
+            <h3>Stitched Collection</h3>
+
+            <p>
+                Explore beautiful ready-to-wear outfits
+                for everyday elegance and special occasions.
+            </p>
+        </div>
+
+        <div class="collection">
+            <h3>Unstitched Collection</h3>
+
+            <p>
+                Discover elegant fabrics and create
+                outfits that express your personal style.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+
+    <div class="about-content">
+
+        <div class="heading">
+            <h2>About AA Fabrics</h2>
+        </div>
+
+        <p>
+            Welcome to AA Fabrics, where fashion meets
+            elegance. We bring together beautiful stitched
+            and unstitched clothing collections for people
+            who appreciate style, comfort and quality.
+
+            Our aim is to make every outfit special
+            through timeless designs and thoughtful fabrics.
+        </p>
+
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+
+    <div class="heading">
+        <h2>Get In Touch</h2>
+        <p>
+            Interested in our collections?
+            We would love to hear from you.
+        </p>
+    </div>
+
+    <a href="mailto:your@email.com" class="btn">
+        Contact Us
+    </a>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    © 2026 AA Fabrics. All Rights Reserved.
+</footer>
+
+</body>
+</html>
+```
