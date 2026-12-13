@@ -4,211 +4,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AA Fabrics | Elegant Fashion</title>
 
-<title>AA Fabrics | Fashion & Fabrics</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
     scroll-behavior: smooth;
 }
 
 body {
-    background: #faf6ef;
-    color: #44372b;
     font-family: 'Poppins', sans-serif;
+    background: #f8f3eb;
+    color: #493a2e;
 }
 
 header {
-    background: #fffdf9;
+    background: #fffaf2;
     padding: 22px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 .logo {
     font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    letter-spacing: 2px;
-    color: #98764b;
-    font-weight: 700;
+    font-size: 30px;
+    color: #9a774b;
 }
 
 nav a {
     text-decoration: none;
-    color: #44372b;
-    margin-left: 25px;
+    color: #493a2e;
+    margin: 10px;
     font-size: 14px;
 }
 
-nav a:hover {
-    color: #b18b55;
-}
-
 .hero {
-    min-height: 540px;
-    background: linear-gradient(120deg, #eee2d1, #f8f0e5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    min-height: 520px;
+    padding: 100px 20px;
     text-align: center;
-    padding: 60px 20px;
-}
-
-.hero-content {
-    max-width: 750px;
+    background: #eee2d2;
 }
 
 .hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(42px, 7vw, 68px);
+    font-size: 55px;
     margin-bottom: 20px;
-    color: #493829;
 }
 
 .hero p {
-    font-size: 16px;
-    color: #756353;
-    line-height: 1.8;
-    margin-bottom: 30px;
+    max-width: 650px;
+    margin: auto;
+    line-height: 2;
 }
 
 .btn {
     display: inline-block;
-    background: #98764b;
-    color: white;
+    margin-top: 30px;
     padding: 14px 32px;
+    background: #9a774b;
+    color: white;
     text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: .3s;
-}
-
-.btn:hover {
-    background: #493829;
+    border-radius: 3px;
 }
 
 section {
-    padding: 85px 8%;
-}
-
-.heading {
+    padding: 75px 8%;
     text-align: center;
-    margin-bottom: 45px;
 }
 
-.heading h2 {
+h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 42px;
-    color: #493829;
-    margin-bottom: 12px;
+    font-size: 38px;
+    margin-bottom: 20px;
 }
 
-.heading p {
-    color: #786b5e;
-    font-size: 14px;
+.intro {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
 }
 
 .collections {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 35px;
 }
 
-.collection {
-    min-height: 330px;
-    background: linear-gradient(145deg, #e9ddcd, #d6c2a8);
-    padding: 45px 30px;
+.collection-card {
+    background: #eee2d2;
+    width: 320px;
+    padding: 55px 25px;
+    border: 1px solid #d4bd9c;
+}
+
+.collection-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.gallery {
+    background: #fffaf2;
+}
+
+.gallery-grid {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.gallery-item {
+    background: #eee2d2;
+    border: 1px solid #d4bd9c;
+    width: 260px;
+    min-height: 170px;
+    display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-}
-
-.collection:nth-child(2) {
-    background: linear-gradient(145deg, #e8dfd2, #cbb79d);
-}
-
-.collection h3 {
     font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    margin-bottom: 16px;
-    color: #493829;
-}
-
-.collection p {
-    color: #665648;
-    line-height: 1.8;
-    max-width: 350px;
+    font-size: 21px;
+    color: #9a774b;
 }
 
 .about {
-    background: #f0e7da;
-}
-
-.about-content {
-    max-width: 780px;
-    margin: auto;
-    text-align: center;
-}
-
-.about-content p {
-    color: #6c5c4d;
     line-height: 2;
-    font-size: 15px;
 }
 
 .contact {
-    text-align: center;
+    background: #eee2d2;
 }
 
-.contact p {
-    color: #786b5e;
-    margin-bottom: 25px;
+.whatsapp {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 32px;
+    background: #287d52;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
 }
 
 footer {
-    background: #493829;
-    color: #fff8ef;
+    background: #493a2e;
+    color: white;
     text-align: center;
-    padding: 28px 15px;
+    padding: 25px;
     font-size: 13px;
 }
 
-@media(max-width: 650px) {
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 38px;
+    }
+
     header {
-        flex-direction: column;
-        gap: 18px;
+        justify-content: center;
+        gap: 15px;
     }
 
-    nav a {
-        margin: 0 8px;
-        font-size: 12px;
-    }
-
-    .collections {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 430px;
-    }
-
-    section {
-        padding: 65px 6%;
-    }
-
-    .heading h2 {
-        font-size: 34px;
+    nav {
+        text-align: center;
     }
 }
 </style>
@@ -216,108 +181,82 @@ footer {
 
 <body>
 
-<!-- Navigation -->
 <header>
     <div class="logo">AA Fabrics</div>
-
     <nav>
         <a href="#home">Home</a>
         <a href="#collections">Collections</a>
+        <a href="#gallery">Designs</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
 
-<!-- Home Section -->
 <div class="hero" id="home">
-    <div class="hero-content">
-        <h1>Elegance in Every Thread</h1>
-
-        <p>
-            Discover beautiful stitched and unstitched
-            collections designed for your style and
-            special occasions.
-        </p>
-
-        <a href="#collections" class="btn">
-            Explore Collections
-        </a>
-    </div>
+    <h1>Elegance in Every Thread</h1>
+    <p>
+        Discover beautiful stitched and unstitched clothing
+        collections at AA Fabrics. Where timeless elegance
+        meets everyday style.
+    </p>
+    <a href="#collections" class="btn">Explore Collections</a>
 </div>
 
-<!-- Collections Section -->
 <section id="collections">
-
-    <div class="heading">
-        <h2>Our Collections</h2>
-        <p>Discover your style with AA Fabrics.</p>
-    </div>
+    <h2>Our Collections</h2>
+    <p class="intro">
+        Explore our clothing collections, thoughtfully selected
+        for style, comfort and elegance.
+    </p>
 
     <div class="collections">
-
-        <div class="collection">
+        <div class="collection-card">
             <h3>Stitched Collection</h3>
-
-            <p>
-                Explore beautiful ready-to-wear outfits
-                for everyday elegance and special occasions.
-            </p>
+            <p>Ready-to-wear fashion with elegant designs.</p>
         </div>
 
-        <div class="collection">
+        <div class="collection-card">
             <h3>Unstitched Collection</h3>
-
-            <p>
-                Discover elegant fabrics and create
-                outfits that express your personal style.
-            </p>
+            <p>Beautiful fabrics for your personal style.</p>
         </div>
-
     </div>
 </section>
 
-<!-- About Section -->
+<section class="gallery" id="gallery">
+    <h2>Our Designs</h2>
+    <p>Explore the world of AA Fabrics.</p>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">Stitched Designs</div>
+        <div class="gallery-item">Unstitched Fabrics</div>
+        <div class="gallery-item">Coming Soon</div>
+    </div>
+</section>
+
 <section class="about" id="about">
-
-    <div class="about-content">
-
-        <div class="heading">
-            <h2>About AA Fabrics</h2>
-        </div>
-
-        <p>
-            Welcome to AA Fabrics, where fashion meets
-            elegance. We bring together beautiful stitched
-            and unstitched clothing collections for people
-            who appreciate style, comfort and quality.
-
-            Our aim is to make every outfit special
-            through timeless designs and thoughtful fabrics.
-        </p>
-
-    </div>
+    <h2>About AA Fabrics</h2>
+    <p class="intro">
+        Welcome to AA Fabrics, where fashion meets elegance.
+        We bring together beautiful stitched and unstitched
+        clothing collections for people who appreciate style,
+        comfort and quality. Our aim is to make every outfit
+        special through timeless designs and thoughtful fabrics.
+    </p>
 </section>
 
-<!-- Contact Section -->
 <section class="contact" id="contact">
+    <h2>Get In Touch</h2>
+    <p>Interested in our collections? Contact AA Fabrics today.</p>
 
-    <div class="heading">
-        <h2>Get In Touch</h2>
-        <p>
-            Interested in our collections?
-            We would love to hear from you.
-        </p>
-    </div>
-
-    <a href="mailto:your@email.com" class="btn">
-        Contact Us
+    <a class="whatsapp"
+       href="https://wa.me/923003399421"
+       target="_blank">
+       Chat with us on WhatsApp
     </a>
-
 </section>
 
-<!-- Footer -->
 <footer>
-    © 2026 AA Fabrics. All Rights Reserved.
+    © 2026 AA Fabrics | All Rights Reserved
 </footer>
 
 </body>
