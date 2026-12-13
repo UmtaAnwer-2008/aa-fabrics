@@ -22,11 +22,12 @@ header {
     background: #493522;
     color: white;
     text-align: center;
-    padding: 25px;
+    padding: 30px 15px;
 }
 
 header h1 {
-    letter-spacing: 3px;
+    letter-spacing: 4px;
+    font-size: 32px;
 }
 
 nav {
@@ -38,12 +39,12 @@ nav {
 nav a {
     color: #493522;
     text-decoration: none;
-    margin: 0 12px;
+    margin: 8px;
     font-weight: bold;
 }
 
 section {
-    padding: 35px 20px;
+    padding: 35px 15px;
     text-align: center;
 }
 
@@ -108,14 +109,23 @@ input, textarea {
 footer {
     background: #493522;
     color: white;
-    padding: 20px;
+    padding: 30px;
     text-align: center;
+}
+
+.whatsapp {
+    background: #25D366;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
 }
 
 @media(max-width: 600px) {
     nav a {
         display: inline-block;
-        margin: 7px;
     }
 }
 </style>
@@ -134,12 +144,13 @@ footer {
     <a href="#collection">Collection</a>
     <a href="#cart">My Cart</a>
     <a href="#checkout">Checkout</a>
-    <a href="#about">About</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
 </nav>
 
 <section id="home">
     <h2>Welcome to AA Fabrics</h2>
-    <p>Explore our beautiful unstitched fabric collection.</p>
+    <p>Discover beautiful unstitched fabrics for every occasion.</p>
 </section>
 
 <section id="collection">
@@ -185,16 +196,26 @@ footer {
     <h2>Checkout</h2>
 
     <div class="checkout-box">
-        <form id="checkoutForm">
+
+        <form id="checkoutForm"
+              action="https://formsubmit.co/umta.anwer2008@gmail.com"
+              method="POST">
+
+            <input type="hidden" name="_subject"
+                   value="New Order - AA Fabrics">
+
+            <input type="hidden" name="Order Details" id="orderDetails">
+
+            <input type="hidden" name="Total Price" id="orderTotal">
 
             <label>Customer Name</label>
-            <input type="text" id="customerName" required>
+            <input type="text" name="Customer Name" required>
 
             <label>Phone Number</label>
-            <input type="tel" id="phone" required>
+            <input type="tel" name="Phone Number" required>
 
             <label>Delivery Address</label>
-            <textarea id="address" rows="3" required></textarea>
+            <textarea name="Delivery Address" rows="3" required></textarea>
 
             <button type="submit">Place Order</button>
 
@@ -212,8 +233,20 @@ footer {
     </p>
 </section>
 
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Have a question? Contact AA Fabrics on WhatsApp.</p>
+
+    <a class="whatsapp"
+       href="https://wa.me/923003399421"
+       target="_blank">
+       WhatsApp Us
+    </a>
+</section>
+
 <footer>
-    <p>AA FABRICS</p>
+    <h3>AA FABRICS</h3>
+    <p>Elegance in Every Thread</p>
     <p>Thank you for visiting us!</p>
 </footer>
 
@@ -265,8 +298,8 @@ function showCart() {
             <p>
                 ${product.name}<br>
                 Rs. ${product.price} × ${item.quantity}
-                = Rs. ${subtotal}
-                <br>
+                = Rs. ${subtotal}<br>
+
                 <button onclick="changeQuantity(${item.index}, -1)">-</button>
                 <button onclick="changeQuantity(${item.index}, 1)">+</button>
             </p>
@@ -296,15 +329,30 @@ function clearCart() {
 }
 
 document.getElementById("checkoutForm").addEventListener("submit", function(event) {
-    event.preventDefault();
 
     if (cart.length === 0) {
+        event.preventDefault();
         alert("Please add a product to your cart first.");
         return;
     }
 
-    document.getElementById("orderMessage").innerText =
-        "Your checkout details have been entered. Online order submission still needs to be connected.";
+    let orderText = "";
+
+    let total = 0;
+
+    cart.forEach(item => {
+        const product = products[item.index];
+        const subtotal = product.price * item.quantity;
+
+        total += subtotal;
+
+        orderText += product.name +
+            " | Quantity: " + item.quantity +
+            " | Subtotal: Rs. " + subtotal + "\n";
+    });
+
+    document.getElementById("orderDetails").value = orderText;
+    document.getElementById("orderTotal").value = "Rs. " + total;
 
 });
 
