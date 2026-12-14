@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -10,14 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --cream:#f8f4ed;
-  --beige:#eee3d5;
-  --mocha:#705442;
-  --dark:#39291f;
-  --soft:#b99b80;
-  --white:#fffdf9;
-  --line:#e5d8ca;
+:root{
+--cream:#f8f4ed;--beige:#eee3d5;--mocha:#705442;
+--dark:#39291f;--soft:#b99b80;--white:#fffdf9;--line:#e5d8ca
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -26,9 +22,7 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
-
-.topbar{background:var(--dark);color:#fff;text-align:center;padding:10px;font-size:11px;letter-spacing:2px}
-
+.topbar{background:var(--dark);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:2px}
 header{height:90px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .logo{display:flex;align-items:center;gap:12px}
 .logo img{width:55px;height:55px;object-fit:contain;border-radius:50%}
@@ -37,7 +31,6 @@ nav{display:flex;align-items:center;gap:27px;font-size:12px;letter-spacing:1px}
 nav a:hover{color:var(--soft)}
 .cart-button{background:var(--dark);color:white;border:0;padding:13px 21px;border-radius:3px;font-size:12px;letter-spacing:1px}
 .cart-button:hover,.primary:hover{background:var(--mocha)}
-
 .hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:65px 9%;gap:45px;background:linear-gradient(125deg,#f5ede3,#e9d9c9 55%,#f8f4ed)}
 .hero-copy{max-width:530px}
 .eyebrow{font-size:11px;letter-spacing:4px;color:var(--mocha);text-transform:uppercase;margin-bottom:23px}
@@ -45,25 +38,20 @@ nav a:hover{color:var(--soft)}
 .hero h1 em{color:#99765d;font-weight:400}
 .hero-copy p{color:#766355;line-height:1.9;font-size:14px;max-width:420px;margin-bottom:30px}
 .primary{display:inline-block;background:var(--dark);color:white;padding:16px 27px;border:0;border-radius:2px;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:.2s}
-
-/* Simple Pakistani suit on a hanger with a money plant */
 .hero-art{height:420px;position:relative;display:flex;align-items:center;justify-content:center}
 .hanger-scene{width:100%;height:400px;background:linear-gradient(145deg,#eee1d2,#f8f1e8);border-radius:48% 48% 4px 4px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 20px 55px #6e503022}
 .hanger-scene svg{width:100%;height:100%;max-width:480px}
-
 .intro-strip{padding:22px 8%;display:flex;justify-content:center;gap:65px;flex-wrap:wrap;background:var(--white);border-bottom:1px solid var(--line);font-size:11px;letter-spacing:2px;color:var(--mocha)}
 section{padding:85px 8%}
 .section-head{text-align:center;margin-bottom:42px}
 .section-head .eyebrow{margin-bottom:12px}
 .section-head h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:500}
 .section-head p{font-size:13px;color:#877568;margin-top:12px}
-
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .category{background:#eee3d5;min-height:170px;padding:30px 15px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid #e3d3c2;transition:.25s}
 .category:hover{transform:translateY(-5px);background:#e7d6c4}
 .category span{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:10px;color:var(--mocha)}
 .category small{font-size:10px;letter-spacing:2px;text-transform:uppercase}
-
 .products-section{background:var(--white)}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .product-card{background:var(--cream);border:1px solid var(--line);padding:12px;transition:.25s}
@@ -77,7 +65,6 @@ section{padding:85px 8%}
 .product-actions button{flex:1;padding:12px 7px;font-size:10px;letter-spacing:1px;border:1px solid var(--dark);background:transparent;color:var(--dark)}
 .product-actions button:first-child{background:var(--dark);color:white}
 .product-actions button:hover{background:var(--mocha);color:white}
-
 .delivery-section{background:#e9ded1;text-align:center}
 .delivery-inner{max-width:760px;margin:auto}
 .delivery-inner h2{font-family:'Playfair Display',serif;font-size:43px;font-weight:500;margin-bottom:15px}
@@ -87,14 +74,11 @@ section{padding:85px 8%}
 .delivery-card small{display:block;letter-spacing:2px;font-size:10px;color:#987b64;margin-bottom:10px}
 .delivery-card strong{font-family:'Playfair Display',serif;font-size:30px;font-weight:500}
 .delivery-note{font-size:11px!important;letter-spacing:1px;margin-top:15px}
-
 footer{background:var(--dark);color:#f8f0e7;padding:48px 8% 25px}
 .footer-content{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer h3{font-family:'Playfair Display',serif;font-size:27px;font-weight:500;margin-bottom:12px}
 footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
 .footer-bottom{text-align:center;border-top:1px solid #705442;padding-top:20px;margin-top:30px;font-size:10px;letter-spacing:1.5px;color:#dfcfc0}
-
-/* Product details */
 .modal{display:none;position:fixed;inset:0;background:#201710c9;z-index:50;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
 .modal-box{background:var(--white);width:min(950px,100%);max-height:92vh;overflow:auto;position:relative;padding:25px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
@@ -110,8 +94,6 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
 .qty{display:flex;align-items:center;gap:12px}
 .qty span{min-width:18px;text-align:center}
 .modal-details .primary{width:100%;margin-top:8px}
-
-/* Cart */
 .cart-overlay{display:none;position:fixed;inset:0;background:#20171088;z-index:60}
 .cart-overlay.show{display:block}
 .cart-panel{position:absolute;right:0;top:0;width:min(440px,100%);height:100%;background:var(--white);padding:25px;overflow:auto}
@@ -124,12 +106,10 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
 .cart-item small{font-size:12px;color:#806e60}
 .cart-item button{border:0;background:none;color:#9a6957;font-size:12px}
 .cart-totals{padding:20px 0}
-.total-line{display:flex;justify-content:space-between;font-size:13px;margin:12px 0}
+.total-line{display:flex;justify-content:space-between;font-size:13px;margin:12px 0;gap:10px}
 .total-line.final{font-size:17px;font-weight:700;border-top:1px solid var(--line);padding-top:17px}
 .cart-panel .primary{width:100%;text-align:center}
 .empty{text-align:center;padding:45px 10px;color:#8a7667;font-family:'Playfair Display',serif;font-size:21px}
-
-/* Checkout */
 .checkout{display:none;position:fixed;inset:0;background:#201710bd;z-index:70;align-items:center;justify-content:center;padding:15px}
 .checkout.show{display:flex}
 .checkout-box{background:var(--white);width:min(620px,100%);max-height:92vh;overflow:auto;padding:28px;position:relative}
@@ -146,45 +126,35 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
 .checkout-actions{display:flex;gap:10px;flex-wrap:wrap}
 .checkout-actions button{flex:1;min-width:140px}
 .secondary{padding:15px;border:1px solid var(--dark);background:transparent;color:var(--dark);font-size:11px;letter-spacing:1px}
+.payment-info{display:none;background:#f1e8de;border:1px solid var(--line);padding:16px;margin:5px 0 16px;line-height:1.8;font-size:13px}
+.payment-info strong{color:var(--mocha)}
+.payment-info .account-number{font-size:18px;font-weight:700;letter-spacing:1px;margin:5px 0 10px}
+.payment-warning{font-size:11px;color:#806e60;margin-top:8px}
 .whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:30;background:#3b7551;color:white;padding:14px 18px;border-radius:40px;font-size:12px;box-shadow:0 5px 20px #0002}
-
 @media(max-width:850px){
- header{padding:0 4%;height:75px}
- nav{gap:12px;font-size:10px}
- .logo strong{font-size:22px}
- .logo img{width:43px;height:43px}
- .hero{padding:50px 6%;gap:20px}
- .hero-art{height:340px}
- .hanger-scene{height:320px}
- .product-grid{grid-template-columns:repeat(2,1fr)}
- .categories{grid-template-columns:repeat(2,1fr)}
- section{padding:65px 6%}
+header{padding:0 4%;height:75px}nav{gap:12px;font-size:10px}
+.logo strong{font-size:22px}.logo img{width:43px;height:43px}
+.hero{padding:50px 6%;gap:20px}.hero-art{height:340px}
+.hanger-scene{height:320px}.product-grid{grid-template-columns:repeat(2,1fr)}
+.categories{grid-template-columns:repeat(2,1fr)}section{padding:65px 6%}
 }
 @media(max-width:600px){
- header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 4%;gap:12px}
- nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;padding-bottom:5px}
- .cart-button{padding:11px 14px}
- .hero{grid-template-columns:1fr;padding:48px 7% 35px;text-align:center}
- .hero-copy{margin:auto}
- .hero-copy p{margin-left:auto;margin-right:auto}
- .hero-art{height:290px}
- .hanger-scene{height:270px;width:90%}
- .intro-strip{gap:15px 25px;font-size:9px}
- .section-head h2,.delivery-inner h2{font-size:34px}
- .product-grid{gap:10px}
- .product-card{padding:8px}
- .product-card img{height:210px}
- .product-info h3{font-size:17px}
- .product-actions{flex-direction:column}
- .delivery-cards{grid-template-columns:1fr}
- .modal-box{grid-template-columns:1fr;gap:12px;padding:15px}
- .modal-image-wrap{min-height:260px}
- .modal-image-wrap img{height:300px}
- .modal-details{padding:12px 5px}
- .modal-details h2{font-size:27px}
- .form-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .checkout-box{padding:22px 17px}
+header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 4%;gap:12px}
+nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;padding-bottom:5px}
+.cart-button{padding:11px 14px}
+.hero{grid-template-columns:1fr;padding:48px 7% 35px;text-align:center}
+.hero-copy{margin:auto}.hero-copy p{margin-left:auto;margin-right:auto}
+.hero-art{height:290px}.hanger-scene{height:270px;width:90%}
+.intro-strip{gap:15px 25px;font-size:9px}
+.section-head h2,.delivery-inner h2{font-size:34px}
+.product-grid{gap:10px}.product-card{padding:8px}
+.product-card img{height:210px}.product-info h3{font-size:17px}
+.product-actions{flex-direction:column}.delivery-cards{grid-template-columns:1fr}
+.modal-box{grid-template-columns:1fr;gap:12px;padding:15px}
+.modal-image-wrap{min-height:260px}.modal-image-wrap img{height:300px}
+.modal-details{padding:12px 5px}.modal-details h2{font-size:27px}
+.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+.checkout-box{padding:22px 17px}
 }
 </style>
 </head>
@@ -193,509 +163,470 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
 <div class="topbar">A LITTLE ELEGANCE, DELIVERED TO YOUR DOOR — DELIVERY ALL OVER PAKISTAN</div>
 
 <header>
-  <a href="#" class="logo">
-    <img src="1797182813378.jpg" alt="AA Fabrics logo">
-    <strong>AA Fabrics</strong>
-  </a>
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#categories">FABRICS</a>
-    <a href="#collection">COLLECTION</a>
-    <a href="#delivery">DELIVERY</a>
-  </nav>
-  <button class="cart-button" onclick="openCart()">CART (<span id="cartCount">0</span>)</button>
+<a href="#" class="logo">
+<img src="1797182813378.jpg" alt="AA Fabrics logo">
+<strong>AA Fabrics</strong>
+</a>
+<nav>
+<a href="#home">HOME</a>
+<a href="#categories">FABRICS</a>
+<a href="#collection">COLLECTION</a>
+<a href="#delivery">DELIVERY</a>
+</nav>
+<button class="cart-button" onclick="openCart()">CART (<span id="cartCount">0</span>)</button>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <div class="hero-copy">
-    <div class="eyebrow">A softer kind of luxury</div>
-    <h1>Welcome to <em>AA Fabrics</em></h1>
-    <p>Thoughtfully selected fabrics, timeless charm and a touch of elegance. Discover a collection made for your own beautiful creations.</p>
-    <a class="primary" href="#collection">EXPLORE COLLECTION</a>
-  </div>
-
-  <div class="hero-art">
-    <div class="hanger-scene">
-      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simple Pakistani suit hanging on a wooden hanger beside a money plant">
-
-        <!-- Hanger hook -->
-        <path d="M242 91 C242 70 264 68 264 87 C264 99 253 104 250 116"
-              fill="none" stroke="#92704f" stroke-width="7" stroke-linecap="round"/>
-
-        <!-- Wooden hanger -->
-        <path d="M250 116 L112 205 Q103 211 116 214 L250 180 L384 214 Q397 211 388 205 L250 116Z"
-              fill="#b58d63" stroke="#92704f" stroke-width="4" stroke-linejoin="round"/>
-
-        <!-- Simple kameez with sleeves -->
-        <path d="M164 205
-                 L195 194
-                 L218 190
-                 L250 205
-                 L282 190
-                 L305 194
-                 L336 205
-                 L367 260
-                 L337 278
-                 L321 250
-                 L335 405
-                 Q250 420 165 405
-                 L179 250
-                 L163 278
-                 L133 260Z"
-              fill="#d8c5ae" stroke="#a88d72" stroke-width="3" stroke-linejoin="round"/>
-
-        <!-- Simple neckline -->
-        <path d="M218 190 Q220 225 250 230 Q280 225 282 190"
-              fill="none" stroke="#a88d72" stroke-width="3"/>
-
-        <path d="M229 196 Q231 216 250 220 Q269 216 271 196"
-              fill="none" stroke="#b99b80" stroke-width="2"/>
-
-        <!-- Front placket -->
-        <path d="M250 230 L250 310"
-              fill="none" stroke="#b99b80" stroke-width="2.5"/>
-
-        <!-- Small buttons -->
-        <g fill="#a88d72">
-          <circle cx="250" cy="243" r="2.5"/>
-          <circle cx="250" cy="258" r="2.5"/>
-          <circle cx="250" cy="273" r="2.5"/>
-          <circle cx="250" cy="288" r="2.5"/>
-        </g>
-
-        <!-- Sleeve folds -->
-        <path d="M163 278 Q153 265 143 260"
-              fill="none" stroke="#c1aa91" stroke-width="2"/>
-        <path d="M337 278 Q347 265 357 260"
-              fill="none" stroke="#c1aa91" stroke-width="2"/>
-
-        <!-- Soft fabric folds -->
-        <path d="M195 220 Q185 300 190 405"
-              fill="none" stroke="#c1aa91" stroke-width="3" opacity=".75"/>
-        <path d="M220 225 Q215 315 222 412"
-              fill="none" stroke="#eee2d3" stroke-width="3" opacity=".8"/>
-        <path d="M280 225 Q286 315 278 412"
-              fill="none" stroke="#c1aa91" stroke-width="3" opacity=".65"/>
-        <path d="M305 220 Q315 300 310 405"
-              fill="none" stroke="#eee2d3" stroke-width="3" opacity=".8"/>
-
-        <!-- Simple hemline -->
-        <path d="M166 390 Q250 405 334 390"
-              fill="none" stroke="#b99b80" stroke-width="2"/>
-
-        <!-- Money plant pot -->
-        <path d="M400 376 L463 376 L453 437 L410 437Z" fill="#b58d6d"/>
-        <path d="M395 374 L468 374 L464 386 L399 386Z" fill="#967353"/>
-
-        <!-- Money plant stems -->
-        <path d="M431 376 Q414 330 390 299 M431 376 Q447 327 455 285 M431 376 Q430 318 427 267 M431 376 Q400 350 375 345"
-              fill="none" stroke="#58734c" stroke-width="4" stroke-linecap="round"/>
-
-        <!-- Money plant leaves -->
-        <path d="M390 299 C350 281 350 244 383 252 C408 259 407 281 390 299Z" fill="#78936b"/>
-        <path d="M455 285 C470 246 502 244 500 278 C498 299 477 300 455 285Z" fill="#6f8b61"/>
-        <path d="M427 267 C402 234 416 207 442 224 C460 237 447 255 427 267Z" fill="#829a70"/>
-        <path d="M375 345 C337 331 331 301 361 302 C385 303 390 327 375 345Z" fill="#8ba17a"/>
-        <path d="M444 337 C465 308 493 314 481 342 C472 361 453 354 444 337Z" fill="#78936b"/>
-        <path d="M405 320 C376 295 387 269 411 282 C429 292 421 310 405 320Z" fill="#6f8b61"/>
-
-        <!-- Leaf veins -->
-        <g fill="none" stroke="#a8b99a" stroke-width="1.5" opacity=".8">
-          <path d="M390 299 L383 261"/>
-          <path d="M455 285 L488 270"/>
-          <path d="M427 267 L431 230"/>
-          <path d="M375 345 L349 310"/>
-          <path d="M444 337 L478 334"/>
-          <path d="M405 320 L400 289"/>
-        </g>
-      </svg>
-    </div>
-  </div>
+<div class="hero-copy">
+<div class="eyebrow">A softer kind of luxury</div>
+<h1>Welcome to <em>AA Fabrics</em></h1>
+<p>Thoughtfully selected fabrics, timeless charm and a touch of elegance. Discover a collection made for your own beautiful creations.</p>
+<a class="primary" href="#collection">EXPLORE COLLECTION</a>
+</div>
+<div class="hero-art">
+<div class="hanger-scene">
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simple Pakistani suit hanging on a wooden hanger beside a money plant">
+<path d="M242 91 C242 70 264 68 264 87 C264 99 253 104 250 116" fill="none" stroke="#92704f" stroke-width="7" stroke-linecap="round"/>
+<path d="M250 116 L112 205 Q103 211 116 214 L250 180 L384 214 Q397 211 388 205 L250 116Z" fill="#b58d63" stroke="#92704f" stroke-width="4" stroke-linejoin="round"/>
+<path d="M164 205 L195 194 L218 190 L250 205 L282 190 L305 194 L336 205 L367 260 L337 278 L321 250 L335 405 Q250 420 165 405 L179 250 L163 278 L133 260Z" fill="#d8c5ae" stroke="#a88d72" stroke-width="3" stroke-linejoin="round"/>
+<path d="M218 190 Q220 225 250 230 Q280 225 282 190" fill="none" stroke="#a88d72" stroke-width="3"/>
+<path d="M229 196 Q231 216 250 220 Q269 216 271 196" fill="none" stroke="#b99b80" stroke-width="2"/>
+<path d="M250 230 L250 310" fill="none" stroke="#b99b80" stroke-width="2.5"/>
+<g fill="#a88d72"><circle cx="250" cy="243" r="2.5"/><circle cx="250" cy="258" r="2.5"/><circle cx="250" cy="273" r="2.5"/><circle cx="250" cy="288" r="2.5"/></g>
+<path d="M163 278 Q153 265 143 260 M337 278 Q347 265 357 260" fill="none" stroke="#c1aa91" stroke-width="2"/>
+<path d="M195 220 Q185 300 190 405 M220 225 Q215 315 222 412 M280 225 Q286 315 278 412 M305 220 Q315 300 310 405" fill="none" stroke="#c1aa91" stroke-width="3" opacity=".75"/>
+<path d="M166 390 Q250 405 334 390" fill="none" stroke="#b99b80" stroke-width="2"/>
+<path d="M400 376 L463 376 L453 437 L410 437Z" fill="#b58d6d"/>
+<path d="M395 374 L468 374 L464 386 L399 386Z" fill="#967353"/>
+<path d="M431 376 Q414 330 390 299 M431 376 Q447 327 455 285 M431 376 Q430 318 427 267 M431 376 Q400 350 375 345" fill="none" stroke="#58734c" stroke-width="4" stroke-linecap="round"/>
+<path d="M390 299 C350 281 350 244 383 252 C408 259 407 281 390 299Z" fill="#78936b"/>
+<path d="M455 285 C470 246 502 244 500 278 C498 299 477 300 455 285Z" fill="#6f8b61"/>
+<path d="M427 267 C402 234 416 207 442 224 C460 237 447 255 427 267Z" fill="#829a70"/>
+<path d="M375 345 C337 331 331 301 361 302 C385 303 390 327 375 345Z" fill="#8ba17a"/>
+<path d="M444 337 C465 308 493 314 481 342 C472 361 453 354 444 337Z" fill="#78936b"/>
+<path d="M405 320 C376 295 387 269 411 282 C429 292 421 310 405 320Z" fill="#6f8b61"/>
+<g fill="none" stroke="#a8b99a" stroke-width="1.5" opacity=".8">
+<path d="M390 299 L383 261 M455 285 L488 270 M427 267 L431 230 M375 345 L349 310 M444 337 L478 334 M405 320 L400 289"/>
+</g>
+</svg>
+</div>
+</div>
 </section>
 
 <div class="intro-strip">
-  <span>✿ THOUGHTFUL PICKS</span>
-  <span>✿ TIMELESS STYLE</span>
-  <span>✿ QUALITY FABRICS</span>
-  <span>✿ PAKISTAN WIDE DELIVERY</span>
+<span>✿ THOUGHTFUL PICKS</span><span>✿ TIMELESS STYLE</span>
+<span>✿ QUALITY FABRICS</span><span>✿ PAKISTAN WIDE DELIVERY</span>
 </div>
 
 <section id="categories">
-  <div class="section-head">
-    <div class="eyebrow">Find your favourite</div>
-    <h2>Explore Fabrics</h2>
-    <p>Something lovely for every season and every style.</p>
-  </div>
-  <div class="categories">
-    <a class="category" href="#collection"><span>❀</span><small>Cotton</small></a>
-    <a class="category" href="#collection"><span>✿</span><small>Lawn</small></a>
-    <a class="category" href="#collection"><span>❋</span><small>Khaddar</small></a>
-    <a class="category" href="#collection"><span>✾</span><small>Other Fabrics</small></a>
-  </div>
+<div class="section-head">
+<div class="eyebrow">Find your favourite</div>
+<h2>Explore Fabrics</h2>
+<p>Something lovely for every season and every style.</p>
+</div>
+<div class="categories">
+<a class="category" href="#collection"><span>❀</span><small>Cotton</small></a>
+<a class="category" href="#collection"><span>✿</span><small>Lawn</small></a>
+<a class="category" href="#collection"><span>❋</span><small>Khaddar</small></a>
+<a class="category" href="#collection"><span>✾</span><small>Other Fabrics</small></a>
+</div>
 </section>
 
 <section class="products-section" id="collection">
-  <div class="section-head">
-    <div class="eyebrow">The AA Fabrics edit</div>
-    <h2>Our Collection</h2>
-    <p>Explore the pieces selected with care.</p>
-  </div>
-  <div class="product-grid" id="productGrid"></div>
+<div class="section-head">
+<div class="eyebrow">The AA Fabrics edit</div>
+<h2>Our Collection</h2>
+<p>Explore the pieces selected with care.</p>
+</div>
+<div class="product-grid" id="productGrid"></div>
 </section>
 
 <section class="delivery-section" id="delivery">
-  <div class="delivery-inner">
-    <div class="eyebrow">From our store to your doorstep</div>
-    <h2>Delivery Across Pakistan</h2>
-    <p>Wherever you are, we would love to deliver your favourite fabrics to you. Delivery charges are shown separately at checkout.</p>
-    <div class="delivery-cards">
-      <div class="delivery-card">
-        <small>KARACHI</small>
-        <strong>Rs. 200</strong>
-      </div>
-      <div class="delivery-card">
-        <small>OTHER CITIES</small>
-        <strong>Rs. 300</strong>
-      </div>
-    </div>
-    <p class="delivery-note">DELIVERY AVAILABLE ALL OVER PAKISTAN</p>
-  </div>
+<div class="delivery-inner">
+<div class="eyebrow">From our store to your doorstep</div>
+<h2>Delivery Across Pakistan</h2>
+<p>Wherever you are, we would love to deliver your favourite fabrics to you. Delivery charges are shown separately at checkout.</p>
+<div class="delivery-cards">
+<div class="delivery-card"><small>KARACHI</small><strong>Rs. 200</strong></div>
+<div class="delivery-card"><small>OTHER CITIES</small><strong>Rs. 300</strong></div>
+</div>
+<p class="delivery-note">DELIVERY AVAILABLE ALL OVER PAKISTAN</p>
+</div>
 </section>
 </main>
 
 <footer>
-  <div class="footer-content">
-    <div>
-      <h3>AA Fabrics</h3>
-      <p>Beautiful fabrics. Timeless choices.</p>
-      <p>Delivery all over Pakistan.</p>
-    </div>
-    <div>
-      <h3>Explore</h3>
-      <p><a href="#categories">Our Fabrics</a></p>
-      <p><a href="#collection">Collection</a></p>
-      <p><a href="#delivery">Delivery Information</a></p>
-    </div>
-    <div>
-      <h3>Get in touch</h3>
-      <p>WhatsApp: +92 300 3399421</p>
-      <p>Email: umta.anwer2008@gmail.com</p>
-      <p><a href="https://wa.me/923003399421" target="_blank">Message us on WhatsApp</a></p>
-    </div>
-  </div>
-  <div class="footer-bottom">© 2026 AA FABRICS. ALL RIGHTS RESERVED.</div>
+<div class="footer-content">
+<div><h3>AA Fabrics</h3><p>Beautiful fabrics. Timeless choices.</p><p>Delivery all over Pakistan.</p></div>
+<div><h3>Explore</h3><p><a href="#categories">Our Fabrics</a></p><p><a href="#collection">Collection</a></p><p><a href="#delivery">Delivery Information</a></p></div>
+<div><h3>Get in touch</h3><p>WhatsApp: +92 300 3399421</p><p>Email: umta.anwer2008@gmail.com</p><p><a href="https://wa.me/923003399421" target="_blank">Message us on WhatsApp</a></p></div>
+</div>
+<div class="footer-bottom">© 2026 AA FABRICS. ALL RIGHTS RESERVED.</div>
 </footer>
 
-<!-- Product details -->
 <div class="modal" id="productModal" onclick="if(event.target===this)closeProduct()">
-  <div class="modal-box">
-    <button class="close" onclick="closeProduct()">×</button>
-    <div>
-      <div class="modal-image-wrap">
-        <img id="modalImage" src="" alt="Fabric product">
-      </div>
-      <div class="zoom-controls">
-        <button onclick="zoomImage(0.15)">＋ Zoom</button>
-        <button onclick="zoomImage(-0.15)">－ Zoom</button>
-        <button onclick="resetZoom()">Reset</button>
-      </div>
-    </div>
-    <div class="modal-details">
-      <div class="eyebrow">AA Fabrics collection</div>
-      <h2 id="modalName"></h2>
-      <div class="price" id="modalPrice"></div>
-      <p>Beautiful unstitched fabric selected for your wardrobe and your own personal style.</p>
-      <p>Product: Unstitched fabric<br>Price: Rs. 3,200</p>
-      <div class="quantity-row">
-        <strong>Quantity</strong>
-        <div class="qty">
-          <button onclick="changeModalQty(-1)">−</button>
-          <span id="modalQty">1</span>
-          <button onclick="changeModalQty(1)">+</button>
-        </div>
-      </div>
-      <button class="primary" onclick="addFromModal()">ADD TO CART</button>
-      <button class="secondary" style="width:100%;margin-top:10px" onclick="buyNow()">BUY NOW</button>
-    </div>
-  </div>
+<div class="modal-box">
+<button class="close" onclick="closeProduct()">×</button>
+<div>
+<div class="modal-image-wrap"><img id="modalImage" src="" alt="Fabric product"></div>
+<div class="zoom-controls">
+<button onclick="zoomImage(0.15)">＋ Zoom</button>
+<button onclick="zoomImage(-0.15)">－ Zoom</button>
+<button onclick="resetZoom()">Reset</button>
+</div>
+</div>
+<div class="modal-details">
+<div class="eyebrow">AA Fabrics collection</div>
+<h2 id="modalName"></h2>
+<div class="price" id="modalPrice"></div>
+<p>Beautiful unstitched fabric selected for your wardrobe and your own personal style.</p>
+<p>Product: Unstitched fabric<br>Price: Rs. 3,200</p>
+<div class="quantity-row">
+<strong>Quantity</strong>
+<div class="qty"><button onclick="changeModalQty(-1)">−</button><span id="modalQty">1</span><button onclick="changeModalQty(1)">+</button></div>
+</div>
+<button class="primary" onclick="addFromModal()">ADD TO CART</button>
+<button class="secondary" style="width:100%;margin-top:10px" onclick="buyNow()">BUY NOW</button>
+</div>
+</div>
 </div>
 
-<!-- Cart -->
 <div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
-  <div class="cart-panel">
-    <div class="cart-heading">
-      <h2>Your Cart</h2>
-      <button onclick="closeCart()">×</button>
-    </div>
-    <div id="cartItems"></div>
-    <div class="cart-totals" id="cartTotals"></div>
-    <button class="primary" onclick="openCheckout()">PROCEED TO CHECKOUT</button>
-    <button class="secondary" style="width:100%;margin-top:10px" onclick="closeCart()">CONTINUE SHOPPING</button>
-  </div>
+<div class="cart-panel">
+<div class="cart-heading"><h2>Your Cart</h2><button onclick="closeCart()">×</button></div>
+<div id="cartItems"></div>
+<div class="cart-totals" id="cartTotals"></div>
+<button class="primary" onclick="openCheckout()">PROCEED TO CHECKOUT</button>
+<button class="secondary" style="width:100%;margin-top:10px" onclick="closeCart()">CONTINUE SHOPPING</button>
+</div>
 </div>
 
-<!-- Checkout -->
 <div class="checkout" id="checkout" onclick="if(event.target===this)closeCheckout()">
-  <div class="checkout-box">
-    <button class="close" onclick="closeCheckout()">×</button>
-    <h2>Complete Your Order</h2>
-    <p>Please enter your delivery details below.</p>
-    <form id="orderForm" action="https://formsubmit.co/umta.anwer2008@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New AA Fabrics Order">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="Order Summary" id="orderSummary">
-      <input type="hidden" name="Delivery Charges" id="formDelivery">
-      <input type="hidden" name="Total Amount" id="formTotal">
+<div class="checkout-box">
+<button class="close" onclick="closeCheckout()">×</button>
+<h2>Complete Your Order</h2>
+<p>Please enter your delivery details below.</p>
 
-      <div class="form-grid">
-        <div class="field">
-          <label for="customerName">YOUR NAME</label>
-          <input id="customerName" name="Customer Name" required placeholder="Enter your name">
-        </div>
-        <div class="field">
-          <label for="customerPhone">PHONE NUMBER</label>
-          <input id="customerPhone" name="Phone Number" required type="tel" placeholder="03XXXXXXXXX">
-        </div>
-        <div class="field">
-          <label for="customerCity">SELECT CITY</label>
-          <select id="customerCity" name="City" required>
-            <option value="" selected disabled>Choose your city</option>
-            <option>Karachi</option><option>Lahore</option><option>Islamabad</option>
-            <option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option>
-            <option>Hyderabad</option><option>Peshawar</option><option>Quetta</option>
-            <option>Sialkot</option><option>Gujranwala</option><option>Gujrat</option>
-            <option>Bahawalpur</option><option>Sargodha</option><option>Abbottabad</option>
-            <option>Sukkur</option><option>Larkana</option><option>Mardan</option>
-            <option>Sheikhupura</option><option>Rahim Yar Khan</option><option>Jhelum</option>
-            <option>Sahiwal</option><option>Okara</option><option>Dera Ghazi Khan</option>
-            <option>Mirpur Khas</option><option>Nawabshah</option><option>Mingora</option>
-            <option>Mansehra</option><option>Kasur</option><option>Wah Cantt</option>
-            <option>Other City</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="paymentMethod">PAYMENT METHOD</label>
-          <select id="paymentMethod" name="Payment Method" required>
-            <option value="">Select city first</option>
-          </select>
-        </div>
-        <div class="field full">
-          <label for="customerAddress">FULL DELIVERY ADDRESS</label>
-          <textarea id="customerAddress" name="Delivery Address" required placeholder="House number, street, area..."></textarea>
-        </div>
-        <div class="field full">
-          <label for="customerNote">ORDER NOTE (OPTIONAL)</label>
-          <textarea id="customerNote" name="Order Note" placeholder="Any additional instructions?"></textarea>
-        </div>
-      </div>
+<form id="orderForm" action="https://formsubmit.co/umta.anwer2008@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New AA Fabrics Order">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="Order Summary" id="orderSummary">
+<input type="hidden" name="Delivery Charges" id="formDelivery">
+<input type="hidden" name="Total Amount" id="formTotal">
 
-      <div class="checkout-summary" id="checkoutSummary"></div>
-      <div class="checkout-actions">
-        <button class="primary" type="submit">PLACE ORDER</button>
-        <button class="secondary" type="button" onclick="sendWhatsAppOrder()">ORDER ON WHATSAPP</button>
-      </div>
-    </form>
-  </div>
+<div class="form-grid">
+<div class="field">
+<label for="customerName">YOUR NAME</label>
+<input id="customerName" name="Customer Name" required placeholder="Enter your name">
+</div>
+<div class="field">
+<label for="customerPhone">PHONE NUMBER</label>
+<input id="customerPhone" name="Phone Number" required type="tel" placeholder="03XXXXXXXXX">
+</div>
+<div class="field">
+<label for="customerCity">SELECT CITY</label>
+<select id="customerCity" name="City" required>
+<option value="" selected disabled>Choose your city</option>
+<option>Karachi</option><option>Lahore</option><option>Islamabad</option>
+<option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option>
+<option>Hyderabad</option><option>Peshawar</option><option>Quetta</option>
+<option>Sialkot</option><option>Gujranwala</option><option>Gujrat</option>
+<option>Bahawalpur</option><option>Sargodha</option><option>Abbottabad</option>
+<option>Sukkur</option><option>Larkana</option><option>Mardan</option>
+<option>Sheikhupura</option><option>Rahim Yar Khan</option><option>Jhelum</option>
+<option>Sahiwal</option><option>Okara</option><option>Dera Ghazi Khan</option>
+<option>Mirpur Khas</option><option>Nawabshah</option><option>Mingora</option>
+<option>Mansehra</option><option>Kasur</option><option>Wah Cantt</option>
+<option>Other City</option>
+</select>
+</div>
+<div class="field">
+<label for="paymentMethod">PAYMENT METHOD</label>
+<select id="paymentMethod" name="Payment Method" required>
+<option value="">Select city first</option>
+</select>
+</div>
+</div>
+
+<div class="payment-info" id="paymentInfo">
+<strong id="paymentTitle"></strong>
+<div class="account-number" id="paymentNumber"></div>
+<div id="paymentInstructions"></div>
+<p class="payment-warning">Please verify the account name before sending payment. Never share your PIN or OTP.</p>
+</div>
+
+<div class="field full" id="transactionField" style="display:none">
+<label for="transactionId">PAYMENT TRANSACTION ID</label>
+<input id="transactionId" name="Payment Transaction ID" placeholder="Enter transaction ID">
+</div>
+
+<div class="field full">
+<label for="customerAddress">FULL DELIVERY ADDRESS</label>
+<textarea id="customerAddress" name="Delivery Address" required placeholder="House number, street, area..."></textarea>
+</div>
+<div class="field full">
+<label for="customerNote">ORDER NOTE (OPTIONAL)</label>
+<textarea id="customerNote" name="Order Note" placeholder="Any additional instructions?"></textarea>
+</div>
+
+<div class="checkout-summary" id="checkoutSummary"></div>
+<div class="checkout-actions">
+<button class="primary" type="submit">PLACE ORDER</button>
+<button class="secondary" type="button" onclick="sendWhatsAppOrder()">ORDER ON WHATSAPP</button>
+</div>
+</form>
+</div>
 </div>
 
 <a class="whatsapp-float" href="https://wa.me/923003399421" target="_blank">WhatsApp Us</a>
 
 <script>
+/* Replace these two placeholders with your business payment numbers before publishing. */
+const PAYMENT_DETAILS = {
+  JazzCash: {
+    number: "03003399421",
+    instructions: "Send the exact order total to this JazzCash number."
+  },
+  Easypaisa: {
+    number: "03219354049",
+    instructions: "Send the exact order total to this Easypaisa number."
+  }
+};
+
 const products = [
-  {id:1,name:"Elegant Fabric 01",category:"Unstitched Fabric",image:"IMG_20261213_230132_784.jpg",price:3200},
-  {id:2,name:"Elegant Fabric 02",category:"Unstitched Fabric",image:"IMG_20261213_230153_828.jpg",price:3200},
-  {id:3,name:"Elegant Fabric 03",category:"Unstitched Fabric",image:"IMG_20261213_230208_764.jpg",price:3200},
-  {id:4,name:"Elegant Fabric 04",category:"Unstitched Fabric",image:"IMG_20261213_230225_227.jpg",price:3200}
+{id:1,name:"Elegant Fabric 01",category:"Unstitched Fabric",image:"IMG_20261213_230132_784.jpg",price:3200},
+{id:2,name:"Elegant Fabric 02",category:"Unstitched Fabric",image:"IMG_20261213_230153_828.jpg",price:3200},
+{id:3,name:"Elegant Fabric 03",category:"Unstitched Fabric",image:"IMG_20261213_230208_764.jpg",price:3200},
+{id:4,name:"Elegant Fabric 04",category:"Unstitched Fabric",image:"IMG_20261213_230225_227.jpg",price:3200}
 ];
 
-let cart = [];
-let selectedProduct = null;
-let modalQty = 1;
-let zoomLevel = 1;
+let cart=[];
+let selectedProduct=null;
+let modalQty=1;
+let zoomLevel=1;
 
-const productGrid = document.getElementById("productGrid");
+const productGrid=document.getElementById("productGrid");
 
-products.forEach(product => {
-  productGrid.innerHTML += `
-    <article class="product-card">
-      <img src="${product.image}" alt="${product.name}" onclick="openProduct(${product.id})">
-      <div class="product-info">
-        <small>AA FABRICS</small>
-        <h3>${product.name}</h3>
-        <div class="price">Rs. ${product.price.toLocaleString("en-PK")}</div>
-        <div class="product-actions">
-          <button onclick="addToCart(${product.id})">ADD TO CART</button>
-          <button onclick="openProduct(${product.id})">VIEW DETAILS</button>
-        </div>
-      </div>
-    </article>`;
+products.forEach(product=>{
+productGrid.innerHTML+=`
+<article class="product-card">
+<img src="${product.image}" alt="${product.name}" onclick="openProduct(${product.id})">
+<div class="product-info">
+<small>AA FABRICS</small>
+<h3>${product.name}</h3>
+<div class="price">Rs. ${product.price.toLocaleString("en-PK")}</div>
+<div class="product-actions">
+<button onclick="addToCart(${product.id})">ADD TO CART</button>
+<button onclick="openProduct(${product.id})">VIEW DETAILS</button>
+</div>
+</div>
+</article>`;
 });
 
 function openProduct(id){
-  selectedProduct = products.find(p=>p.id===id);
-  modalQty=1;
-  zoomLevel=1;
-  document.getElementById("modalImage").src=selectedProduct.image;
-  document.getElementById("modalName").textContent=selectedProduct.name;
-  document.getElementById("modalPrice").textContent="Rs. "+selectedProduct.price.toLocaleString("en-PK");
-  document.getElementById("modalQty").textContent=modalQty;
-  resetZoom();
-  document.getElementById("productModal").classList.add("show");
+selectedProduct=products.find(p=>p.id===id);
+modalQty=1;zoomLevel=1;
+document.getElementById("modalImage").src=selectedProduct.image;
+document.getElementById("modalName").textContent=selectedProduct.name;
+document.getElementById("modalPrice").textContent="Rs. "+selectedProduct.price.toLocaleString("en-PK");
+document.getElementById("modalQty").textContent=modalQty;
+resetZoom();
+document.getElementById("productModal").classList.add("show");
 }
 function closeProduct(){document.getElementById("productModal").classList.remove("show")}
 function zoomImage(amount){
-  zoomLevel=Math.min(2.5,Math.max(1,zoomLevel+amount));
-  document.getElementById("modalImage").style.transform=`scale(${zoomLevel})`;
+zoomLevel=Math.min(2.5,Math.max(1,zoomLevel+amount));
+document.getElementById("modalImage").style.transform=`scale(${zoomLevel})`;
 }
 function resetZoom(){
-  zoomLevel=1;
-  document.getElementById("modalImage").style.transform="scale(1)";
+zoomLevel=1;
+document.getElementById("modalImage").style.transform="scale(1)";
 }
 function changeModalQty(amount){
-  modalQty=Math.max(1,modalQty+amount);
-  document.getElementById("modalQty").textContent=modalQty;
+modalQty=Math.max(1,modalQty+amount);
+document.getElementById("modalQty").textContent=modalQty;
 }
 function addFromModal(){
-  if(!selectedProduct)return;
-  addToCart(selectedProduct.id,modalQty);
-  closeProduct();
-  openCart();
+if(!selectedProduct)return;
+addToCart(selectedProduct.id,modalQty);
+closeProduct();openCart();
 }
 function buyNow(){
-  if(!selectedProduct)return;
-  addToCart(selectedProduct.id,modalQty);
-  closeProduct();
-  openCart();
-  openCheckout();
+if(!selectedProduct)return;
+addToCart(selectedProduct.id,modalQty);
+closeProduct();openCart();openCheckout();
 }
 function addToCart(id,quantity=1){
-  const product=products.find(p=>p.id===id);
-  const existing=cart.find(item=>item.id===id);
-  if(existing)existing.quantity+=quantity;
-  else cart.push({...product,quantity});
-  updateCart();
+const product=products.find(p=>p.id===id);
+const existing=cart.find(item=>item.id===id);
+if(existing)existing.quantity+=quantity;
+else cart.push({...product,quantity});
+updateCart();
 }
 function updateCart(){
-  document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.quantity,0);
-  const container=document.getElementById("cartItems");
-  if(cart.length===0){
-    container.innerHTML='<div class="empty">Your cart is waiting for something lovely. ✿</div>';
-  }else{
-    container.innerHTML=cart.map(item=>`
-      <div class="cart-item">
-        <img src="${item.image}" alt="${item.name}">
-        <div>
-          <h4>${item.name}</h4>
-          <small>Rs. ${item.price.toLocaleString("en-PK")}</small>
-          <div class="qty" style="margin-top:8px">
-            <button onclick="changeCartQty(${item.id},-1)">−</button>
-            <span>${item.quantity}</span>
-            <button onclick="changeCartQty(${item.id},1)">+</button>
-          </div>
-        </div>
-        <button onclick="removeItem(${item.id})">Remove</button>
-      </div>`).join("");
-  }
-  renderCartTotals();
+document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.quantity,0);
+const container=document.getElementById("cartItems");
+if(cart.length===0){
+container.innerHTML='<div class="empty">Your cart is waiting for something lovely. ✿</div>';
+}else{
+container.innerHTML=cart.map(item=>`
+<div class="cart-item">
+<img src="${item.image}" alt="${item.name}">
+<div>
+<h4>${item.name}</h4>
+<small>Rs. ${item.price.toLocaleString("en-PK")}</small>
+<div class="qty" style="margin-top:8px">
+<button onclick="changeCartQty(${item.id},-1)">−</button>
+<span>${item.quantity}</span>
+<button onclick="changeCartQty(${item.id},1)">+</button>
+</div>
+</div>
+<button onclick="removeItem(${item.id})">Remove</button>
+</div>`).join("");
+}
+renderCartTotals();
 }
 function changeCartQty(id,amount){
-  const item=cart.find(p=>p.id===id);
-  if(!item)return;
-  item.quantity+=amount;
-  if(item.quantity<=0)cart=cart.filter(p=>p.id!==id);
-  updateCart();
+const item=cart.find(p=>p.id===id);
+if(!item)return;
+item.quantity+=amount;
+if(item.quantity<=0)cart=cart.filter(p=>p.id!==id);
+updateCart();
 }
 function removeItem(id){cart=cart.filter(p=>p.id!==id);updateCart()}
 function subtotal(){return cart.reduce((sum,item)=>sum+item.price*item.quantity,0)}
 function deliveryCharge(){
-  const city=document.getElementById("customerCity").value;
-  if(!city)return 0;
-  return city==="Karachi"?200:300;
+const city=document.getElementById("customerCity").value;
+if(!city)return 0;
+return city==="Karachi"?200:300;
 }
 function renderCartTotals(){
-  const fee=deliveryCharge();
-  document.getElementById("cartTotals").innerHTML=`
-    <div class="total-line"><span>Subtotal</span><strong>Rs. ${subtotal().toLocaleString("en-PK")}</strong></div>
-    <div class="total-line"><span>Delivery Charges</span><strong>${fee? "Rs. "+fee:"Select city at checkout"}</strong></div>
-    <div class="total-line final"><span>Total</span><strong>Rs. ${(subtotal()+fee).toLocaleString("en-PK")}</strong></div>`;
+const fee=deliveryCharge();
+document.getElementById("cartTotals").innerHTML=`
+<div class="total-line"><span>Subtotal</span><strong>Rs. ${subtotal().toLocaleString("en-PK")}</strong></div>
+<div class="total-line"><span>Delivery Charges</span><strong>${fee?"Rs. "+fee:"Select city at checkout"}</strong></div>
+<div class="total-line final"><span>Total</span><strong>Rs. ${(subtotal()+fee).toLocaleString("en-PK")}</strong></div>`;
 }
 function openCart(){document.getElementById("cartOverlay").classList.add("show");updateCart()}
 function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
 
 function updatePaymentOptions(){
-  const city=document.getElementById("customerCity").value;
-  const payment=document.getElementById("paymentMethod");
+const city=document.getElementById("customerCity").value;
+const payment=document.getElementById("paymentMethod");
 
-  if(city==="Karachi"){
-    payment.innerHTML=`
-      <option value="">Choose payment method</option>
-      <option value="Cash on Delivery">Cash on Delivery</option>
-      <option value="JazzCash">JazzCash</option>
-      <option value="Easypaisa">Easypaisa</option>`;
-  }else if(city){
-    payment.innerHTML=`
-      <option value="">Choose payment method</option>
-      <option value="JazzCash">JazzCash</option>
-      <option value="Easypaisa">Easypaisa</option>`;
-  }else{
-    payment.innerHTML='<option value="">Select city first</option>';
-  }
-
-  renderCartTotals();
-  renderCheckoutSummary();
+if(city==="Karachi"){
+payment.innerHTML=`
+<option value="">Choose payment method</option>
+<option value="Cash on Delivery">Cash on Delivery</option>
+<option value="JazzCash">JazzCash</option>
+<option value="Easypaisa">Easypaisa</option>`;
+}else if(city){
+payment.innerHTML=`
+<option value="">Choose payment method</option>
+<option value="JazzCash">JazzCash</option>
+<option value="Easypaisa">Easypaisa</option>`;
+}else{
+payment.innerHTML='<option value="">Select city first</option>';
 }
+showPaymentDetails();
+renderCartTotals();
+renderCheckoutSummary();
+}
+
+function showPaymentDetails(){
+const method=document.getElementById("paymentMethod").value;
+const info=document.getElementById("paymentInfo");
+const transactionField=document.getElementById("transactionField");
+const transactionInput=document.getElementById("transactionId");
+
+if(method==="JazzCash"||method==="Easypaisa"){
+const details=PAYMENT_DETAILS[method];
+document.getElementById("paymentTitle").textContent=method+" PAYMENT";
+document.getElementById("paymentNumber").textContent=details.number;
+document.getElementById("paymentInstructions").textContent=details.instructions+" After sending payment, enter your transaction ID below.";
+info.style.display="block";
+transactionField.style.display="block";
+transactionInput.required=true;
+}else{
+info.style.display="none";
+transactionField.style.display="none";
+transactionInput.required=false;
+transactionInput.value="";
+}
+}
+
 document.getElementById("customerCity").addEventListener("change",updatePaymentOptions);
+document.getElementById("paymentMethod").addEventListener("change",showPaymentDetails);
 
 function renderCheckoutSummary(){
-  const fee=deliveryCharge();
-  document.getElementById("checkoutSummary").innerHTML=`
-    <div class="total-line"><span>Items Subtotal</span><strong>Rs. ${subtotal().toLocaleString("en-PK")}</strong></div>
-    <div class="total-line"><span>Delivery Charges</span><strong>${document.getElementById("customerCity").value?"Rs. "+fee:"Select city to calculate"}</strong></div>
-    <div class="total-line final"><span>Order Total</span><strong>Rs. ${(subtotal()+fee).toLocaleString("en-PK")}</strong></div>`;
+const fee=deliveryCharge();
+document.getElementById("checkoutSummary").innerHTML=`
+<div class="total-line"><span>Items Subtotal</span><strong>Rs. ${subtotal().toLocaleString("en-PK")}</strong></div>
+<div class="total-line"><span>Delivery Charges</span><strong>${document.getElementById("customerCity").value?"Rs. "+fee:"Select city to calculate"}</strong></div>
+<div class="total-line final"><span>Order Total</span><strong>Rs. ${(subtotal()+fee).toLocaleString("en-PK")}</strong></div>`;
 }
 function openCheckout(){
-  if(cart.length===0){alert("Your cart is empty. Please add a product first.");return;}
-  closeCart();
-  document.getElementById("checkout").classList.add("show");
-  renderCheckoutSummary();
+if(cart.length===0){alert("Your cart is empty. Please add a product first.");return;}
+closeCart();
+document.getElementById("checkout").classList.add("show");
+renderCheckoutSummary();
 }
 function closeCheckout(){document.getElementById("checkout").classList.remove("show")}
 
 function makeOrderText(){
-  const name=document.getElementById("customerName").value;
-  const phone=document.getElementById("customerPhone").value;
-  const city=document.getElementById("customerCity").value;
-  const address=document.getElementById("customerAddress").value;
-  const payment=document.getElementById("paymentMethod").value;
-  const fee=deliveryCharge();
-  const items=cart.map(item=>`${item.name} x ${item.quantity} = Rs. ${item.price*item.quantity}`).join("\n");
-  return `AA FABRICS ORDER\n\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nAddress: ${address}\nPayment: ${payment}\n\n${items}\n\nSubtotal: Rs. ${subtotal()}\nDelivery Charges: Rs. ${fee}\nTotal: Rs. ${subtotal()+fee}`;
+const name=document.getElementById("customerName").value;
+const phone=document.getElementById("customerPhone").value;
+const city=document.getElementById("customerCity").value;
+const address=document.getElementById("customerAddress").value;
+const payment=document.getElementById("paymentMethod").value;
+const transaction=document.getElementById("transactionId").value;
+const fee=deliveryCharge();
+const items=cart.map(item=>`${item.name} x ${item.quantity} = Rs. ${item.price*item.quantity}`).join("\n");
+return `AA FABRICS ORDER\n\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nAddress: ${address}\nPayment: ${payment}\nTransaction ID: ${transaction||"Not applicable"}\n\n${items}\n\nSubtotal: Rs. ${subtotal()}\nDelivery Charges: Rs. ${fee}\nTotal: Rs. ${subtotal()+fee}`;
 }
+
 function sendWhatsAppOrder(){
-  const form=document.getElementById("orderForm");
-  if(!form.reportValidity())return;
-  const text=encodeURIComponent(makeOrderText());
-  window.open("https://wa.me/923003399421?text="+text,"_blank");
+const form=document.getElementById("orderForm");
+if(!form.reportValidity())return;
+const method=document.getElementById("paymentMethod").value;
+if(method==="JazzCash"||method==="Easypaisa"){
+if(!document.getElementById("transactionId").value.trim()){
+alert("Please enter your payment transaction ID.");
+return;
 }
+}
+const text=encodeURIComponent(makeOrderText());
+window.open("https://wa.me/923003399421?text="+text,"_blank");
+}
+
 document.getElementById("orderForm").addEventListener("submit",function(event){
-  if(cart.length===0){event.preventDefault();alert("Your cart is empty.");return;}
-  if(!document.getElementById("customerCity").value){
-    event.preventDefault();alert("Please select your city.");return;
-  }
-  if(!document.getElementById("paymentMethod").value){
-    event.preventDefault();alert("Please select a payment method.");return;
-  }
-  const summary=cart.map(item=>`${item.name} x ${item.quantity} = Rs. ${item.price*item.quantity}`).join(" | ");
-  document.getElementById("orderSummary").value=summary;
-  document.getElementById("formDelivery").value="Rs. "+deliveryCharge();
-  document.getElementById("formTotal").value="Rs. "+(subtotal()+deliveryCharge());
+if(cart.length===0){
+event.preventDefault();alert("Your cart is empty.");return;
+}
+if(!document.getElementById("customerCity").value){
+event.preventDefault();alert("Please select your city.");return;
+}
+const method=document.getElementById("paymentMethod").value;
+if(!method){
+event.preventDefault();alert("Please select a payment method.");return;
+}
+if(method==="JazzCash"||method==="Easypaisa"){
+if(!document.getElementById("transactionId").value.trim()){
+event.preventDefault();alert("Please enter your payment transaction ID.");return;
+}
+}
+const summary=cart.map(item=>`${item.name} x ${item.quantity} = Rs. ${item.price*item.quantity}`).join(" | ");
+document.getElementById("orderSummary").value=summary;
+document.getElementById("formDelivery").value="Rs. "+deliveryCharge();
+document.getElementById("formTotal").value="Rs. "+(subtotal()+deliveryCharge());
 });
 
 updateCart();
 </script>
 </body>
 </html>
+
 
 
 
