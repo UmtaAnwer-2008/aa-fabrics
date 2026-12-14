@@ -131,6 +131,19 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
 .payment-info .account-number{font-size:18px;font-weight:700;letter-spacing:1px;margin:5px 0 10px}
 .payment-warning{font-size:11px;color:#806e60;margin-top:8px}
 .whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:30;background:#3b7551;color:white;padding:14px 18px;border-radius:40px;font-size:12px;box-shadow:0 5px 20px #0002}
+
+/* Thank You page */
+.thank-you{display:none;position:fixed;inset:0;background:var(--cream);z-index:100;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto}
+.thank-you.show{display:flex}
+.thank-you-box{background:var(--white);border:1px solid var(--line);padding:45px 30px;max-width:560px;width:100%;box-shadow:0 15px 45px #39291f12}
+.thank-you-box h1{font-family:'Playfair Display',serif;font-size:42px;font-weight:500;color:var(--mocha);margin-bottom:15px}
+.thank-you-box p{font-size:14px;line-height:1.9;color:#806e60;margin:12px 0}
+.thank-you-box .delivery-message{background:#f1e8de;padding:18px;margin:22px 0;text-align:left}
+.thank-you-box .primary{margin-top:15px;width:100%}
+.submit-message{display:none;font-size:12px;color:var(--mocha);margin-top:12px}
+.submit-message.show{display:block}
+button:disabled{opacity:.6;cursor:wait}
+
 @media(max-width:850px){
 header{padding:0 4%;height:75px}nav{gap:12px;font-size:10px}
 .logo strong{font-size:22px}.logo img{width:43px;height:43px}
@@ -155,6 +168,8 @@ nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;padding-bottom:5px}
 .modal-details{padding:12px 5px}.modal-details h2{font-size:27px}
 .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
 .checkout-box{padding:22px 17px}
+.thank-you-box{padding:35px 20px}
+.thank-you-box h1{font-size:34px}
 }
 </style>
 </head>
@@ -308,7 +323,7 @@ nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;padding-bottom:5px}
 <h2>Complete Your Order</h2>
 <p>Please enter your delivery details below.</p>
 
-<form id="orderForm" action="https://formsubmit.co/umta.anwer2008@gmail.com" method="POST">
+<form id="orderForm">
 <input type="hidden" name="_subject" value="New AA Fabrics Order">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="Order Summary" id="orderSummary">
@@ -372,17 +387,32 @@ nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;padding-bottom:5px}
 
 <div class="checkout-summary" id="checkoutSummary"></div>
 <div class="checkout-actions">
-<button class="primary" type="submit">PLACE ORDER</button>
+<button class="primary" id="placeOrderButton" type="submit">PLACE ORDER</button>
 <button class="secondary" type="button" onclick="sendWhatsAppOrder()">ORDER ON WHATSAPP</button>
 </div>
+<div class="submit-message" id="submitMessage">Submitting your order. Please wait...</div>
 </form>
+</div>
+</div>
+
+<div class="thank-you" id="thankYou">
+<div class="thank-you-box">
+<div class="eyebrow">AA Fabrics</div>
+<h1>Thank You!</h1>
+<p>Thank you for ordering from AA Fabrics.</p>
+<p>Your order has been received successfully. We will verify your payment and contact you on WhatsApp to confirm your order.</p>
+<div class="delivery-message">
+<strong>DELIVERY INFORMATION</strong>
+<p id="thankYouDelivery"></p>
+</div>
+<p>Please keep your phone available for order updates.</p>
+<button class="primary" onclick="continueShopping()">CONTINUE SHOPPING</button>
 </div>
 </div>
 
 <a class="whatsapp-float" href="https://wa.me/923003399421" target="_blank">WhatsApp Us</a>
 
 <script>
-/* Replace these two placeholders with your business payment numbers before publishing. */
 const PAYMENT_DETAILS = {
   JazzCash: {
     number: "03003399421",
@@ -405,6 +435,7 @@ let cart=[];
 let selectedProduct=null;
 let modalQty=1;
 let zoomLevel=1;
+let orderSubmitting=false;
 
 const productGrid=document.getElementById("productGrid");
 
@@ -600,32 +631,97 @@ const text=encodeURIComponent(makeOrderText());
 window.open("https://wa.me/923003399421?text="+text,"_blank");
 }
 
-document.getElementById("orderForm").addEventListener("submit",function(event){
+function showThankYouPage(){
+const city=document.getElementById("customerCity").value;
+const deliveryText=city==="Karachi"
+?"Karachi: Your estimated delivery time is 3–5 working days."
+:"Outside Karachi: We will share a delivery update with you on WhatsApp before your parcel arrives.";
+document.getElementById("thankYouDelivery").textContent=deliveryText;
+closeCheckout();
+document.getElementById("thankYou").classList.add("show");
+cart=[];
+updateCart();
+document.getElementById("orderForm").reset();
+document.getElementById("paymentInfo").style.display="none";
+document.getElementById("transactionField").style.display="none";
+document.getElementById("paymentMethod").innerHTML='<option value="">Select city first</option>';
+}
+
+function continueShopping(){
+document.getElementById("thankYou").classList.remove("show");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("orderForm").addEventListener("submit",async function(event){
+event.preventDefault();
+
+if(orderSubmitting)return;
+
 if(cart.length===0){
-event.preventDefault();alert("Your cart is empty.");return;
+alert("Your cart is empty. Please add a product first.");
+return;
 }
 if(!document.getElementById("customerCity").value){
-event.preventDefault();alert("Please select your city.");return;
+alert("Please select your city.");
+return;
 }
 const method=document.getElementById("paymentMethod").value;
 if(!method){
-event.preventDefault();alert("Please select a payment method.");return;
+alert("Please select a payment method.");
+return;
 }
 if(method==="JazzCash"||method==="Easypaisa"){
 if(!document.getElementById("transactionId").value.trim()){
-event.preventDefault();alert("Please enter your payment transaction ID.");return;
+alert("Please enter your payment transaction ID.");
+return;
 }
 }
+
 const summary=cart.map(item=>`${item.name} x ${item.quantity} = Rs. ${item.price*item.quantity}`).join(" | ");
 document.getElementById("orderSummary").value=summary;
 document.getElementById("formDelivery").value="Rs. "+deliveryCharge();
 document.getElementById("formTotal").value="Rs. "+(subtotal()+deliveryCharge());
+
+const form=this;
+const button=document.getElementById("placeOrderButton");
+const message=document.getElementById("submitMessage");
+
+orderSubmitting=true;
+button.disabled=true;
+button.textContent="PLEASE WAIT...";
+message.classList.add("show");
+
+try{
+const response=await fetch("https://formsubmit.co/ajax/umta.anwer2008@gmail.com",{
+method:"POST",
+body:new FormData(form),
+headers:{"Accept":"application/json"}
+});
+
+const result=await response.json();
+
+if(response.ok && (result.success===true || result.success==="true")){
+showThankYouPage();
+}else{
+throw new Error(result.message || "Your order could not be submitted.");
+}
+
+}catch(error){
+alert("Order submit nahi ho saka. Please internet connection check karke dobara try karein. Agar issue rahe to WhatsApp par order bhejein.");
+console.error(error);
+}finally{
+orderSubmitting=false;
+button.disabled=false;
+button.textContent="PLACE ORDER";
+message.classList.remove("show");
+}
 });
 
 updateCart();
 </script>
 </body>
 </html>
+
 
 
 
