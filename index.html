@@ -131,8 +131,6 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
 .payment-info .account-number{font-size:18px;font-weight:700;letter-spacing:1px;margin:5px 0 10px}
 .payment-warning{font-size:11px;color:#806e60;margin-top:8px}
 .whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:30;background:#3b7551;color:white;padding:14px 18px;border-radius:40px;font-size:12px;box-shadow:0 5px 20px #0002}
-
-/* Thank You page */
 .thank-you{display:none;position:fixed;inset:0;background:var(--cream);z-index:100;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto}
 .thank-you.show{display:flex}
 .thank-you-box{background:var(--white);border:1px solid var(--line);padding:45px 30px;max-width:560px;width:100%;box-shadow:0 15px 45px #39291f12}
@@ -142,8 +140,7 @@ footer p,footer a{font-size:12px;line-height:2;color:#dfcfc0}
 .thank-you-box .primary{margin-top:15px;width:100%}
 .submit-message{display:none;font-size:12px;color:var(--mocha);margin-top:12px}
 .submit-message.show{display:block}
-button:disabled{opacity:.6;cursor:wait}
-
+button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:850px){
 header{padding:0 4%;height:75px}nav{gap:12px;font-size:10px}
 .logo strong{font-size:22px}.logo img{width:43px;height:43px}
@@ -329,6 +326,7 @@ nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;padding-bottom:5px}
 <input type="hidden" name="Order Summary" id="orderSummary">
 <input type="hidden" name="Delivery Charges" id="formDelivery">
 <input type="hidden" name="Total Amount" id="formTotal">
+<input type="hidden" name="Payment Verification Status" id="paymentStatus">
 
 <div class="form-grid">
 <div class="field">
@@ -387,7 +385,7 @@ nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;padding-bottom:5px}
 
 <div class="checkout-summary" id="checkoutSummary"></div>
 <div class="checkout-actions">
-<button class="primary" id="placeOrderButton" type="submit">PLACE ORDER</button>
+<button class="primary" id="placeOrderButton" type="submit" disabled>PLACE ORDER</button>
 <button class="secondary" type="button" onclick="sendWhatsAppOrder()">ORDER ON WHATSAPP</button>
 </div>
 <div class="submit-message" id="submitMessage">Submitting your order. Please wait...</div>
@@ -399,8 +397,7 @@ nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;padding-bottom:5px}
 <div class="thank-you-box">
 <div class="eyebrow">AA Fabrics</div>
 <h1>Thank You!</h1>
-<p>Thank you for ordering from AA Fabrics.</p>
-<p>Your order has been received successfully. We will verify your payment and contact you on WhatsApp to confirm your order.</p>
+<p id="thankYouMessage"></p>
 <div class="delivery-message">
 <strong>DELIVERY INFORMATION</strong>
 <p id="thankYouDelivery"></p>
@@ -565,6 +562,20 @@ renderCartTotals();
 renderCheckoutSummary();
 }
 
+function updatePlaceOrderButton(){
+const method=document.getElementById("paymentMethod").value;
+const transaction=document.getElementById("transactionId").value.trim();
+const button=document.getElementById("placeOrderButton");
+
+if(method==="Cash on Delivery"){
+button.disabled=false;
+}else if(method==="JazzCash"||method==="Easypaisa"){
+button.disabled=transaction.length===0;
+}else{
+button.disabled=true;
+}
+}
+
 function showPaymentDetails(){
 const method=document.getElementById("paymentMethod").value;
 const info=document.getElementById("paymentInfo");
@@ -575,7 +586,7 @@ if(method==="JazzCash"||method==="Easypaisa"){
 const details=PAYMENT_DETAILS[method];
 document.getElementById("paymentTitle").textContent=method+" PAYMENT";
 document.getElementById("paymentNumber").textContent=details.number;
-document.getElementById("paymentInstructions").textContent=details.instructions+" After sending payment, enter your transaction ID below.";
+document.getElementById("paymentInstructions").textContent=details.instructions+" After making payment, enter your transaction ID below.";
 info.style.display="block";
 transactionField.style.display="block";
 transactionInput.required=true;
@@ -585,10 +596,12 @@ transactionField.style.display="none";
 transactionInput.required=false;
 transactionInput.value="";
 }
+updatePlaceOrderButton();
 }
 
 document.getElementById("customerCity").addEventListener("change",updatePaymentOptions);
 document.getElementById("paymentMethod").addEventListener("change",showPaymentDetails);
+document.getElementById("transactionId").addEventListener("input",updatePlaceOrderButton);
 
 function renderCheckoutSummary(){
 const fee=deliveryCharge();
@@ -602,6 +615,7 @@ if(cart.length===0){alert("Your cart is empty. Please add a product first.");ret
 closeCart();
 document.getElementById("checkout").classList.add("show");
 renderCheckoutSummary();
+updatePlaceOrderButton();
 }
 function closeCheckout(){document.getElementById("checkout").classList.remove("show")}
 
@@ -621,6 +635,10 @@ function sendWhatsAppOrder(){
 const form=document.getElementById("orderForm");
 if(!form.reportValidity())return;
 const method=document.getElementById("paymentMethod").value;
+if(!method){
+alert("Please select a payment method.");
+return;
+}
 if(method==="JazzCash"||method==="Easypaisa"){
 if(!document.getElementById("transactionId").value.trim()){
 alert("Please enter your payment transaction ID.");
@@ -631,12 +649,21 @@ const text=encodeURIComponent(makeOrderText());
 window.open("https://wa.me/923003399421?text="+text,"_blank");
 }
 
-function showThankYouPage(){
-const city=document.getElementById("customerCity").value;
+function showThankYouPage(city,method){
 const deliveryText=city==="Karachi"
 ?"Karachi: Your estimated delivery time is 3–5 working days."
 :"Outside Karachi: We will share a delivery update with you on WhatsApp before your parcel arrives.";
+
+let message="";
+if(method==="Cash on Delivery"){
+message="Thank you for ordering from AA Fabrics. Your Cash on Delivery order details have been submitted successfully. We will contact you on WhatsApp regarding your order.";
+}else{
+message="Thank you for ordering from AA Fabrics. Your order details have been submitted successfully. Your payment is pending verification. We will contact you on WhatsApp after verifying your payment and confirming your order.";
+}
+
+document.getElementById("thankYouMessage").textContent=message;
 document.getElementById("thankYouDelivery").textContent=deliveryText;
+
 closeCheckout();
 document.getElementById("thankYou").classList.add("show");
 cart=[];
@@ -645,6 +672,7 @@ document.getElementById("orderForm").reset();
 document.getElementById("paymentInfo").style.display="none";
 document.getElementById("transactionField").style.display="none";
 document.getElementById("paymentMethod").innerHTML='<option value="">Select city first</option>';
+updatePlaceOrderButton();
 }
 
 function continueShopping(){
@@ -661,18 +689,27 @@ if(cart.length===0){
 alert("Your cart is empty. Please add a product first.");
 return;
 }
-if(!document.getElementById("customerCity").value){
+
+const city=document.getElementById("customerCity").value;
+const method=document.getElementById("paymentMethod").value;
+const transaction=document.getElementById("transactionId").value.trim();
+
+if(!city){
 alert("Please select your city.");
 return;
 }
-const method=document.getElementById("paymentMethod").value;
 if(!method){
 alert("Please select a payment method.");
 return;
 }
+if(method==="Cash on Delivery" && city!=="Karachi"){
+alert("Cash on Delivery is available for Karachi only.");
+return;
+}
 if(method==="JazzCash"||method==="Easypaisa"){
-if(!document.getElementById("transactionId").value.trim()){
+if(!transaction){
 alert("Please enter your payment transaction ID.");
+document.getElementById("transactionId").focus();
 return;
 }
 }
@@ -681,6 +718,12 @@ const summary=cart.map(item=>`${item.name} x ${item.quantity} = Rs. ${item.price
 document.getElementById("orderSummary").value=summary;
 document.getElementById("formDelivery").value="Rs. "+deliveryCharge();
 document.getElementById("formTotal").value="Rs. "+(subtotal()+deliveryCharge());
+
+if(method==="Cash on Delivery"){
+document.getElementById("paymentStatus").value="Cash on Delivery — no advance payment required.";
+}else{
+document.getElementById("paymentStatus").value="Pending manual verification — customer entered transaction ID. Verify payment in wallet before confirming order.";
+}
 
 const form=this;
 const button=document.getElementById("placeOrderButton");
@@ -701,7 +744,7 @@ headers:{"Accept":"application/json"}
 const result=await response.json();
 
 if(response.ok && (result.success===true || result.success==="true")){
-showThankYouPage();
+showThankYouPage(city,method);
 }else{
 throw new Error(result.message || "Your order could not be submitted.");
 }
@@ -711,16 +754,18 @@ alert("Order submit nahi ho saka. Please internet connection check karke dobara 
 console.error(error);
 }finally{
 orderSubmitting=false;
-button.disabled=false;
 button.textContent="PLACE ORDER";
 message.classList.remove("show");
+updatePlaceOrderButton();
 }
 });
 
 updateCart();
+updatePlaceOrderButton();
 </script>
 </body>
 </html>
+
 
 
 
